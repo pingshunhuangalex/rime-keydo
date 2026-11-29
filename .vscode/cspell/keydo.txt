@@ -2,6 +2,7 @@ aiouv
 BBGGRR
 bcdefghjklmnpqrstwxyz
 cand
+dels
 keydo
 Keytao
 liblua
@@ -18,4 +19,5 @@ ssbbb
 ssbbbb
 ssbbbbb
 topup
+xkinput
 xnumber
