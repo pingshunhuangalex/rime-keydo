@@ -2463,6 +2463,7 @@ sort: original
 布袋	bjdhvi
 不待	bjdhvu
 不读	bjdj
+边际递减	bjdja
 步进电机	bjdji
 不独	bjdjv
 不计代价	bjdjvo
@@ -7613,6 +7614,7 @@ sort: original
 侧压	ceys
 测孕	ceyw
 侧泳	ceyy
+侧载	cezh
 厕足	cezj
 册子	cezk
 侧坐	cezl
@@ -7839,6 +7841,7 @@ sort: original
 参佐	cfzl
 参杂	cfzs
 残贼	cfzw
+财富自由	cfzy
 惨遭	cfzz
 从根本	cgb
 测光表	cgba
@@ -9528,6 +9531,7 @@ sort: original
 村组	cwzj
 村子	cwzk
 从我做起	cwzq
+财务自由	cwzy
 此消彼长	cxbq
 从下次	cxc
 才晓得	cxd
@@ -10524,6 +10528,7 @@ sort: original
 吊窗	dcwmo
 吊文	dcwn
 调往	dcwp
+掉网	dcwpi
 调查	dcws
 钓船	dcwt
 调为	dcww
@@ -12804,6 +12809,7 @@ sort: original
 读点	djdm
 赌点	djdma
 度电	djdmo
+毒点	djdmv
 大吵大闹	djdn
 单纯的	djdo
 读档	djdp
@@ -12891,6 +12897,7 @@ sort: original
 读过	djglo
 大驾光临	djglv
 独根	djgn
+单晶硅	djgo
 赌棍	djgw
 读给	djgwo
 大家闺秀	djgx
@@ -28977,6 +28984,7 @@ sort: original
 琢成	fljr
 佛家	fljs
 分理处	flju
+质量检查	fljw
 法律程序	fljx
 泛滥成灾	fljz
 法兰克	flk
@@ -32185,6 +32193,7 @@ sort: original
 装袋	fxdh
 中二的	fxdi
 中性的	fxdi
+置信度	fxdii
 中心点	fxdio
 扎西德勒	fxdl
 这儿的	fxdo
@@ -39548,8 +39557,9 @@ sort: original
 搞反	gzff
 高反	gzffo
 高斋	gzfh
-高夫	gzfj
-告负	gzfju
+告负	gzfj
+高腐	gzfjo
+高夫	gzfjov
 告知	gzfk
 高质	gzfko
 高脂	gzfkou
@@ -42912,6 +42922,7 @@ sort: original
 海枯石烂	hkel
 喝口水	hkeo
 喝咖啡	hkf
+混口饭	hkfa
 黑咖啡	hkfi
 糊口饭	hkfo
 汇款给	hkg
@@ -43231,6 +43242,7 @@ sort: original
 火器	hlqk
 活期	hlqka
 火力全开	hlqko
+火漆	hlqkoa
 获取	hlql
 活钱	hlqm
 火钳	hlqmo
@@ -43366,8 +43378,6 @@ sort: original
 皇榜	hmbp
 很明白	hmbu
 昏迷不醒	hmbx
-谎报	hmbz
-黄暴	hmbzv
 花名册	hmc
 黄册	hmce
 惶惭	hmcf
@@ -43527,7 +43537,6 @@ sort: original
 画眉鸟	hmn
 黄鸟	hmnc
 蝗蝻	hmnf
-皇女	hmnl
 横眉怒目	hmnm
 荒年	hmnmi
 黄牛	hmnq
@@ -45628,6 +45637,7 @@ sort: original
 和而不同	hxbt
 哈尔滨工业大学	hxbx
 谎报	hxbz
+皇堡	hxbzu
 黄暴	hxbzv
 含羞草	hxc
 黄册	hxce
@@ -51296,6 +51306,7 @@ sort: original
 经济增长	jjzq
 荆棘载途	jjzt
 经济作物	jjzw
+经济自由	jjzy
 触控笔	jkb
 季表	jkbc
 级别	jkbd
@@ -56968,7 +56979,6 @@ sort: original
 出言无状	jywf
 介意我	jywi
 锦衣卫	jywio
-彻夜未眠	jywm
 家用车	jywo
 蝉翼为重，千钧为轻	jywq
 教育网	jywu
@@ -57036,6 +57046,7 @@ sort: original
 就在此	jzc
 超册	jzce
 炒菜	jzch
+超采	jzchv
 超次	jzckv
 抄错	jzcl
 晁错	jzclo
@@ -57122,6 +57133,7 @@ sort: original
 朝贵	jzgb
 超购	jzgd
 超感	jzgf
+晁盖	jzgh
 炒股	jzgj
 超过	jzgl
 吵过	jzglo
@@ -59489,17 +59501,8 @@ sort: original
 狂荡	kmdpu
 矿灯	kmdr
 旷达	kmds
-狂动	kmdy
 开幕式	kme
-狂睡	kmeb
-狂收	kmed
-矿山	kmef
-矿石	kmek
-旷世	kmeko
 昆明市	kmeo
-矿上	kmep
-狂升	kmer
-矿砂	kmes
 孔孟之道	kmfd
 狂翻	kmff
 口蜜腹剑	kmfj
@@ -60394,6 +60397,7 @@ sort: original
 跨性别	kxbo
 开香槟	kxbv
 狂被	kxbw
+狂悖	kxbwu
 狂暴	kxbz
 空心菜	kxc
 况此	kxck
@@ -60406,7 +60410,8 @@ sort: original
 可惜的是	kxdev
 可笑的是	kxdevu
 诳诞	kxdf
-框定	kxdg
+狂顶	kxdg
+框定	kxdgv
 旷代	kxdh
 狂读	kxdj
 旷地	kxdk
@@ -60862,6 +60867,7 @@ sort: original
 空无	kywj
 空吃	kywk
 空床	kywm
+空窗	kywmo
 控温	kywn
 空文	kywno
 康有为	kywo
@@ -60869,8 +60875,6 @@ sort: original
 空船	kywt
 空串	kywto
 空位	kyww
-空床	kywx
-空窗	kywxo
 空巢	kywz
 可以向	kyx
 空心	kyxb
@@ -65221,6 +65225,7 @@ sort: original
 柳镇	lqqn
 六章	lqqp
 琉球	lqqq
+留证	lqqr
 流泉	lqqt
 李清照	lqqv
 来情去意	lqqy
@@ -74301,6 +74306,7 @@ sort: original
 南征北战	nqbq
 怒其不争	nqbqa
 牛吧	nqbs
+牛堡	nqbz
 脑震荡	nqd
 牛痘	nqdd
 扭得	nqde
@@ -74798,6 +74804,7 @@ sort: original
 哪头	nstdo
 纳坦	nstf
 那台	nsth
+哪台	nstho
 哪天	nstm
 那疼	nstr
 拿他	nsts
@@ -84461,6 +84468,7 @@ sort: original
 正中	qrfyv
 征兆	qrfz
 证照	qrfzo
+征召	qrfzu
 正着	qrfzv
 主人公	qrg
 正规	qrgb
@@ -84639,10 +84647,6 @@ sort: original
 正准	qrqwv
 争抢	qrqx
 争强	qrqxu
-征兆	qrqz
-证照	qrqzo
-征召	qrqzu
-正着	qrqzv
 蒸肉	qrrd
 铮然	qrrf
 正如	qrrj
@@ -103815,6 +103819,7 @@ sort: original
 无依无靠	wywkv
 无忧无虑	wywl
 未雨绸缪	wywm
+彻夜未眠	wywmu
 重温	wywn
 崇文	wywni
 误以为	wywo
@@ -103935,11 +103940,6 @@ sort: original
 朝北	wzbw
 抄报	wzbz
 吃早餐	wzc
-超册	wzce
-炒菜	wzch
-超采	wzchv
-超次	wzck
-晁错	wzcl
 我在的	wzd
 炒掉	wzdc
 超跌	wzdd
@@ -104018,15 +104018,7 @@ sort: original
 朝后	wzhd
 潮河	wzhe
 朝韩	wzhf
-超火	wzhl
-超黄	wzhm
-超花	wzhq
 朝衡	wzhr
-超黑	wzhw
-超婚	wzhwv
-超黄	wzhx
-潮红	wzhy
-超好	wzhz
 为自己	wzj
 朝觐	wzjb
 超筋	wzjbv
@@ -107126,6 +107118,7 @@ sort: original
 形塑	xgsjv
 形似	xgsk
 行所	xgsl
+安格斯	xgso
 姓撒	xgss
 惺忪	xgsy
 腥臊	xgsz
@@ -109782,6 +109775,8 @@ sort: original
 先秦	xmqb
 纤巧	xmqc
 先切	xmqd
+鲜切	xmqdu
+现切	xmqdv
 闲着	xmqe
 贤者	xmqei
 衔着	xmqeu
@@ -110373,7 +110368,6 @@ sort: original
 行政区	xqq
 修桥	xqqc
 羞怯	xqqd
-绣着	xqqe
 休战	xqqf
 行政主管	xqqg
 行政区划	xqqh
@@ -122744,8 +122738,6 @@ sort: original
 赞佩	zfpw
 走着瞧	zfq
 暂且	zfqd
-攒着	zfqe
-咱这	zfqeo
 暂缺	zfqh
 赞助	zfqj
 暂住	zfqjv
