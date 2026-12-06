@@ -1,0 +1,90 @@
+name: Sync Dictionaries
+
+on:
+    workflow_call: # Reusable workflow parts (callee) to be called by other workflows
+        inputs:
+            source_name:
+                description: 'The value of the --name flag appended to the sync-dicts.sh script (e.g. KeyTao)'
+                type: string
+                required: true
+            source_repo:
+                description: 'The value of the --source flag appended to the sync-dicts.sh script (e.g. xkinput/KeyTao)'
+                type: string
+                required: true
+            commits:
+                description: 'Space-separated upstream commit SHAs (oldest first), each appended as a --commit flag'
+                type: string
+                required: true
+            dict_map:
+                description: 'Space-separated upstream:keydo dictionary pairs, each appended as a --map flag'
+                type: string
+                required: true
+        outputs:
+            head:
+                description: 'The last signed commit, chained on top of the calling ref (empty when nothing changed)'
+                value: ${{ jobs.dicts.outputs.head }}
+            latest:
+                description: 'The newest upstream commit that brought changes (empty when nothing changed)'
+                value: ${{ jobs.dicts.outputs.latest }}
+            commits:
+                description: 'A markdown table row (commit, message, release) per synced upstream commit'
+                value: ${{ jobs.dicts.outputs.commits }}
+            report:
+                description: 'The sync-dicts skill output for every upstream commit'
+                value: ${{ jobs.dicts.outputs.report }}
+
+jobs:
+    dicts:
+        runs-on: ubuntu-latest
+        permissions:
+            contents: read # Signed commits use the bot token instead
+        outputs:
+            head: ${{ steps.sync-dicts.outputs.head }}
+            latest: ${{ steps.sync-dicts.outputs.latest }}
+            commits: ${{ steps.sync-dicts.outputs.commits }}
+            report: ${{ steps.sync-dicts.outputs.report }}
+        steps:
+            - name: Generate bot token
+              id: app-token
+              uses: actions/create-github-app-token@v3
+              with:
+                  client-id: ${{ vars.SPHS_ACTIONS_CLIENT_ID }}
+                  private-key: ${{ secrets.SPHS_ACTIONS_PRIVATE_KEY }} # Needs secrets: inherit from the caller
+
+            - name: Checkout code
+              uses: actions/checkout@v6
+
+            - name: Sync dictionaries from ${{ inputs.source_name }}
+              id: sync-dicts
+              env:
+                  GH_TOKEN: ${{ steps.app-token.outputs.token }}
+                  SOURCE_NAME: ${{ inputs.source_name }}
+                  SOURCE_REPO: ${{ inputs.source_repo }}
+                  COMMITS: ${{ inputs.commits }}
+                  DICT_MAP: ${{ inputs.dict_map }}
+                  OUTPUT_DIR: ${{ runner.temp }}/sync-dicts
+              run: |
+                  # Sync dictionaries as bot-signed commits
+                  set -- --publish --name "${SOURCE_NAME}" --source "${SOURCE_REPO}" --output "${OUTPUT_DIR}"
+
+                  for COMMIT in ${COMMITS}; do
+                    set -- "$@" --commit "${COMMIT}"
+                  done
+
+                  for PAIR in ${DICT_MAP}; do
+                    set -- "$@" --map "${PAIR}"
+                  done
+
+                  # Only a sync from KeyTao updates the KeyTao badge in README.md
+                  if [ "${SOURCE_REPO,,}" == "xkinput/keytao" ]; then
+                    set -- "$@" --badge
+                  fi
+
+                  bash scripts/sync-dicts.sh "$@"
+
+                  {
+                    echo "head=$(cat "${OUTPUT_DIR}/head" 2> /dev/null || true)"
+                    echo "latest=$(cat "${OUTPUT_DIR}/latest" 2> /dev/null || true)"
+                    echo "commits<<EOF_COMMITS"; cat "${OUTPUT_DIR}/commits.md"; echo "EOF_COMMITS"
+                    echo "report<<EOF_REPORT"; cat "${OUTPUT_DIR}/report.txt"; echo "EOF_REPORT"
+                  } >> "$GITHUB_OUTPUT"

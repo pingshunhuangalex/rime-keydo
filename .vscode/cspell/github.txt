@@ -1,3 +1,4 @@
+argjson
 dorny
 envsubst
 softprops

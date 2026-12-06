@@ -35,7 +35,7 @@ If the commit changes any other upstream dict (e.g. `keytao.english.dict.yaml`),
    - `grep -nE 'TO-DELETE|DUPLICATE' dicts/*.dict.yaml`
    - Check that the number of out-of-order rows hasn't gone up: `awk -F'\t' 'NF==2{if(p!="" && $2<p)c++;p=$2}END{print c+0}' <file>`
 4. **Only if the commit is from `xkinput/KeyTao`** (see step 1): update the KeyTao badge near the top of `README.md`. For a commit from any other repository, skip this step: don't touch `README.md` and do only the dictionary sync. Tell the user the badge was left as it is, and why.
-   Update the KeyTao badge (the `<img ... alt="星空键道 (Keytao) - <short-sha>" src="https://img.shields.io/badge/星空键道%20(Keytao)-<version>-c792ea?...">` line):
+   Update the KeyTao badge (the `<img ... alt="星空键道 (KeyTao) - <short-sha>" src="https://img.shields.io/badge/星空键道%20(KeyTao)-<version>-c792ea?...">` line):
    - Find the release tag that points at the commit. Lightweight tags appear once and annotated tags appear as a `^{}` line, so match both:
      `git ls-remote --tags https://github.com/xkinput/KeyTao | grep <full-sha>`
      The tag is shown as `refs/tags/v1.4.3` or `refs/tags/v1.4.3^{}`. Drop the `refs/tags/v` prefix and any `^{}` suffix, which leaves `1.4.3`.
@@ -48,4 +48,4 @@ If the commit changes any other upstream dict (e.g. `keytao.english.dict.yaml`),
 - **Never delete dictionary rows.** Always mark them with `# TO-DELETE` or `# DUPLICATE` and leave the decision to the user.
 - **Don't try to reproduce the user's review.** Keydo intentionally differs from upstream (it swaps or shortens codes and drops some rows), so treat the script output as a draft for the user to edit.
 - The `# TO-DELETE` and `# DUPLICATE` markers must be cleared before deploying, because Rime may read the extra column as a weight.
-- Don't commit unless asked. The user reviews the changes and commits them, together with the `README.md` badge when step 4 updated it, as `Sync dictionaries from Keytao @<short-sha>`.
+- Don't commit unless asked. The user reviews the changes and commits them, together with the `README.md` badge when step 4 updated it, as `Sync dictionaries from KeyTao @<short-sha>`.

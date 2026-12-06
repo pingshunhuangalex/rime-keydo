@@ -1,0 +1,172 @@
+name: Sync KeyTao Dictionaries
+
+on:
+    schedule:
+        - cron: '0 3 * * *' # Run at 03:00 UTC (1:00 PM AEST)
+    workflow_dispatch: # Allow manually triggering the workflow
+        inputs:
+            commit:
+                description: 'KeyTao commit SHA to sync (leave empty to scan the past 24 hours)'
+                type: string
+                required: false
+                default: ''
+
+concurrency:
+    group: sync-keytao-dicts # Never let two runs open competing PRs
+    cancel-in-progress: false
+
+env:
+    KEYTAO_REPO: xkinput/KeyTao
+    KEYTAO_DICTS: ':(glob)**/*.dict.yaml' # Any KeyTao dictionaries, the sync-dicts skill does the filtering and mapping
+
+jobs:
+    check-commits:
+        runs-on: ubuntu-latest
+        outputs:
+            skip: ${{ steps.commit-check.outputs.skip }}
+            commits: ${{ steps.commit-check.outputs.commits }}
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v6
+              with:
+                  fetch-depth: 0 # Fetch all branches to detect commits that are already synced or awaiting review
+
+            - name: Check for KeyTao dictionary updates in the past 24 hours
+              id: commit-check
+              env:
+                  INPUT_COMMIT: ${{ inputs.commit }}
+                  KEYTAO_DIR: ${{ runner.temp }}/keytao
+              run: |
+                  # Check for KeyTao dictionary updates in the past 24 hours
+                  echo "🟣 Cloning ${KEYTAO_REPO} history..."
+
+                  git clone --quiet --filter=blob:none --no-checkout "https://github.com/${KEYTAO_REPO}.git" "${KEYTAO_DIR}"
+
+                  # Sync the requested commit if manually triggered, otherwise scan the last 24 hours (oldest first)
+                  if [[ -n "${INPUT_COMMIT}" ]]; then
+                    if ! CANDIDATES=$(git -C "${KEYTAO_DIR}" rev-parse --verify --quiet "${INPUT_COMMIT}^{commit}"); then
+                      echo "🔴 Commit ${INPUT_COMMIT} does not exist in ${KEYTAO_REPO}."
+                      exit 1
+                    fi
+                  else
+                    CANDIDATES=$(git -C "${KEYTAO_DIR}" log --since="24 hours ago" --reverse --format=%H -- "${KEYTAO_DICTS}")
+                  fi
+
+                  COMMITS=""
+
+                  for SHA in ${CANDIDATES}; do
+                    SHORT=${SHA:0:7}
+                    SUBJECT=$(git -C "${KEYTAO_DIR}" log -1 --format=%s "${SHA}")
+
+                    if [[ -z "${INPUT_COMMIT}" && "${SUBJECT}" != "Update dictionaries"* ]]; then
+                      echo "🟡 Skipping ${SHORT} (${SUBJECT}): not a dictionary update commit"
+                      continue
+                    fi
+
+                    if ! git -C "${KEYTAO_DIR}" diff-tree --no-commit-id --name-only -r -m "${SHA}" | grep -E '\.dict\.yaml$' > /dev/null; then
+                      echo "🟡 Skipping ${SHORT} (${SUBJECT}): no changes made to dictionaries"
+                      continue
+                    fi
+
+                    # Safety net: skip commits already synced on main or waiting in an open sync branch
+                    if [[ -n $(git log --all --format=%H --fixed-strings --regexp-ignore-case --grep="Sync dictionaries from KeyTao @${SHORT}") ]]; then
+                      echo "🟡 Skipping ${SHORT} (${SUBJECT}): dictionaries already synced"
+                      continue
+                    fi
+
+                    echo "🟣 Found ${SHORT} (${SUBJECT})"
+                    COMMITS="${COMMITS} ${SHA}"
+                  done
+
+                  if [[ -z "${COMMITS}" ]]; then
+                    echo "skip=true" >> "$GITHUB_OUTPUT"
+                    echo "🟡 No new KeyTao dictionary updates found. Keydo dictionaries are still up to date!"
+                  else
+                    echo "skip=false" >> "$GITHUB_OUTPUT"
+                    echo "commits=${COMMITS# }" >> "$GITHUB_OUTPUT"
+                    echo "🟢 New KeyTao dictionary updates detected!"
+                  fi
+
+    sync-keytao-dicts:
+        needs: check-commits
+        if: needs.check-commits.outputs.skip == 'false'
+        uses: ./.github/workflows/_sync-dicts.yaml
+        with:
+            source_name: KeyTao
+            source_repo: xkinput/KeyTao
+            commits: ${{ needs.check-commits.outputs.commits }}
+            dict_map: >-
+                rime/keytao.phrase.dict.yaml:dicts/keydo.phrases.dict.yaml
+                rime/keytao.single.dict.yaml:dicts/keydo.chars.dict.yaml
+        secrets: inherit # The callee signs the commits as the SPHS Actions bot
+
+    open-pr:
+        runs-on: ubuntu-latest
+        needs: sync-keytao-dicts
+        if: needs.sync-keytao-dicts.outputs.head != ''
+        permissions:
+            contents: read # Branches and PRs use the bot token instead
+        env:
+            HEAD_SHA: ${{ needs.sync-keytao-dicts.outputs.head }}
+            LATEST_SHA: ${{ needs.sync-keytao-dicts.outputs.latest }}
+        steps:
+            - name: Generate bot token
+              id: app-token
+              uses: actions/create-github-app-token@v3
+              with:
+                  client-id: ${{ vars.SPHS_ACTIONS_CLIENT_ID }}
+                  private-key: ${{ secrets.SPHS_ACTIONS_PRIVATE_KEY }}
+
+            - name: Checkout code
+              uses: actions/checkout@v6
+
+            - name: Create the sync branch
+              id: sync-branch
+              env:
+                  GH_TOKEN: ${{ steps.app-token.outputs.token }}
+              run: |
+                  # Create the sync branch, named after the date and SHA of the newest synced KeyTao commit
+                  COMMIT_DATE=$(gh api "repos/${KEYTAO_REPO}/commits/${LATEST_SHA}" --jq '.commit.committer.date')
+                  DATE=$(tr '-' '.' <<< "${COMMIT_DATE:0:10}")
+                  BRANCH="sync-keytao-dicts/${DATE}-${LATEST_SHA:0:7}"
+
+                  gh api --method POST "repos/${{ github.repository }}/git/refs" -f ref="refs/heads/${BRANCH}" -f sha="${HEAD_SHA}" > /dev/null ||
+                    { echo "🔴 Failed to create the sync branch ${BRANCH}."; exit 1; }
+
+                  echo "branch=${BRANCH}" >> "$GITHUB_OUTPUT"
+                  echo "title=Sync dictionaries from KeyTao @${LATEST_SHA:0:7} - ${DATE}" >> "$GITHUB_OUTPUT"
+                  echo "🟢 Sync branch ${BRANCH} is ready!"
+
+            - name: Generate the sync PR description
+              env:
+                  SYNC_COMMITS: ${{ needs.sync-keytao-dicts.outputs.commits }}
+                  SYNC_REPORT: ${{ needs.sync-keytao-dicts.outputs.report }}
+              run: |
+                  # Generate PR description from the dictionary sync template
+                  envsubst '${SYNC_COMMITS} ${SYNC_REPORT}' < .github/templates/SYNC_KEYTAO_DICTS_TEMPLATE.md > ${{ runner.temp }}/SYNC_KEYTAO_DICTS.md
+
+            - name: Open the sync PR
+              env:
+                  GH_TOKEN: ${{ steps.app-token.outputs.token }}
+              run: |
+                  # Open the sync PR for review
+                  PR_URL=$(gh pr create \
+                    --base "${{ github.ref_name }}" \
+                    --head "${{ steps.sync-branch.outputs.branch }}" \
+                    --title "${{ steps.sync-branch.outputs.title }}" \
+                    --body-file "${{ runner.temp }}/SYNC_KEYTAO_DICTS.md")
+
+                  echo "🟢 Sync PR is ready for review: ${PR_URL}"
+
+            - name: Clean up the sync branch
+              if: failure() && steps.sync-branch.outputs.branch != ''
+              env:
+                  GH_TOKEN: ${{ steps.app-token.outputs.token }}
+              run: |
+                  # Delete the sync branch when no PR was opened, so its signed commits are left unreachable
+                  BRANCH="${{ steps.sync-branch.outputs.branch }}"
+
+                  gh api --method DELETE "repos/${{ github.repository }}/git/refs/heads/${BRANCH}" ||
+                    { echo "🔴 Failed to delete the sync branch ${BRANCH}."; exit 1; }
+
+                  echo "🟡 No sync PR was opened. Deleted the sync branch ${BRANCH}."
