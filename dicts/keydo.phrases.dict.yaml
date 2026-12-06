@@ -5751,6 +5751,7 @@ sort: original
 宝塔镇河妖	btqy
 不同人	btr
 暴跳如雷	btrl
+扁桃仁	btro
 不通人情	btrq
 不太容易	btry
 被投诉	bts
@@ -5884,7 +5885,8 @@ sort: original
 背着	bwfe
 百万之众	bwff
 背反	bwffi
-被摘	bwfh
+背债	bwfh
+被摘	bwfho
 兵车之会	bwfhu
 不舞之鹤	bwfhv
 背负	bwfj
@@ -6129,7 +6131,6 @@ sort: original
 备战	bwqfu
 博闻强识	bwqfuo
 悲情	bwqg
-被摘	bwqh
 保卫战	bwqi
 备注	bwqj
 博闻强记	bwqju
@@ -10323,10 +10324,11 @@ sort: original
 凋败	dcbh
 凋敝	dcbk
 调拨	dcbl
-碉堡	dcbz
+调包	dcbz
 屌爆	dcbza
 掉包	dcbzi
-调包	dcbzo
+掉宝	dcbzio
+碉堡	dcbzv
 低层次	dcc
 调测	dcce
 凋残	dccf
@@ -13654,6 +13656,7 @@ sort: original
 笛卡尔	dkxui
 迪浔	dkxw
 弟兄	dkxy
+低胸	dkxyi
 迪奥	dkxz
 大可以	dky
 低音	dkyb
@@ -14494,6 +14497,7 @@ sort: original
 大明星	dmxv
 动脉血	dmxvu
 电讯	dmxw
+电箱	dmxx
 但没有	dmy
 电音	dmyb
 电邮	dmyd
@@ -16607,6 +16611,7 @@ sort: original
 大喜过望	dxgw
 低消耗	dxh
 大而化之	dxhf
+灯下黑	dxho
 冬奥会	dxhu
 大小姐	dxj
 第二季度	dxjd
@@ -18741,6 +18746,7 @@ sort: original
 收载	edzha
 收在	edzhav
 受灾	edzhu
+史迪仔	edzi
 收租	edzj
 手足	edzji
 受阻	edzju
@@ -18925,6 +18931,7 @@ sort: original
 时时刻刻	eekk
 说说看	eeko
 数数看	eekoo
+社康	eekp
 社恐	eeky
 射孔	eekyu
 上升了	eel
@@ -21598,6 +21605,7 @@ sort: original
 说啥	eles
 说谁	elew
 手拉着	elf
+双立方	elfa
 神来之笔	elfb
 朔州	elfd
 说这	elfe
@@ -22320,6 +22328,7 @@ sort: original
 申请	enqg
 深情	enqga
 神情	enqgo
+身轻	enqgu
 神阙	enqh
 神主	enqj
 神奇	enqk
@@ -24479,7 +24488,7 @@ sort: original
 双重	exwy
 少安毋躁	exwz
 首选项	exx
-数学系	exx
+双线性	exxa
 双薪	exxb
 双效	exxc
 双鞋	exxd
@@ -24493,6 +24502,7 @@ sort: original
 霜絮	exxl
 双线	exxm
 时效性	exxo
+数学系	exxoo
 双休	exxq
 双修	exxqa
 双向	exxx
@@ -24705,6 +24715,7 @@ sort: original
 适应性	eyxuo
 适用性	eyxuu
 事业心	eyxv
+商业行为	eyxw
 实用新型	eyxx
 适用于	eyy
 收银员	eyya
@@ -31657,8 +31668,9 @@ sort: original
 重头戏	ftx
 专心	ftxb
 转销	ftxc
-撰写	ftxd
-赚些	ftxda
+赚些	ftxd
+撰写	ftxdi
+转写	ftxdv
 专案	ftxf
 转型	ftxg
 转醒	ftxgv
@@ -32147,10 +32159,11 @@ sort: original
 飞云	fwyw
 费用	fwyy
 非要	fwyz
-钟文泽	fwz
+转文字	fwz
 非最	fwzb
 飞走	fwzd
 非在	fwzh
+钟文泽	fwzi
 非租	fwzj
 痱子	fwzk
 妃子	fwzka
@@ -42523,6 +42536,7 @@ sort: original
 糊刷	hjeqo
 呼声	hjer
 互生	hjerv
+槲寄生	hjev
 呼哨	hjez
 环境中	hjf
 好几种	hjfa
@@ -48027,7 +48041,8 @@ sort: original
 交替	jctk
 胶体	jctku
 脚踢	jctkuo
-较妥	jctl
+交托	jctl
+较妥	jctlv
 叫天	jctm
 教堂	jctp
 焦糖	jctpi
@@ -51303,6 +51318,7 @@ sort: original
 出自	jjzk
 出资	jjzka
 出字	jjzkao
+处子	jjzku
 厨子	jjzkv
 经济总量	jjzl
 经济增长率	jjzla
@@ -55248,8 +55264,9 @@ sort: original
 佳话	jshqi
 加黑	jshw
 假婚	jshwi
-加号	jshz
-加好	jshza
+加好	jshz
+加号	jshza
+嘉豪	jshzv
 计算机	jsj
 加紧	jsjb
 加进	jsjba
@@ -58971,7 +58988,9 @@ sort: original
 开团	khtt
 开通	khty
 可好吃	khw
-苦海无边	khwb
+开锤	khwb
+苦海无边	khwbi
+开槌	khwbv
 开完	khwf
 开外	khwh
 开悟	khwj
@@ -60034,6 +60053,8 @@ sort: original
 吭哧	krwk
 坑洼	krws
 可溶性	krx
+看人下菜	krxc
+看人下菜碟	krxd
 口若悬河	krxh
 扣人心弦	krxx
 坑凹	krxz
@@ -62091,6 +62112,7 @@ sort: original
 乐土	letj
 历史条件	letjv
 乐天	letm
+老鼠台	letu
 炉石传说	lewe
 滥杀无辜	lewg
 历史文化	lewh
@@ -64286,6 +64308,7 @@ sort: original
 勠力同心	lltxa
 流落他乡	lltxai
 流量池	llw
+落槌	llwb
 两肋插刀	llwd
 绫罗绸缎	llwda
 裸车	llwe
@@ -65505,6 +65528,7 @@ sort: original
 冷硬	lryg
 冷月	lryh
 令人遗憾	lryhi
+老人与海	lryhu
 冷意	lryk
 冷遇	lryl
 冷雨	lrylo
@@ -69782,6 +69806,7 @@ sort: original
 莫慌	mlhx
 美联储	mlj
 马六甲	mlja
+摸金	mljb
 魔教	mljc
 摩羯	mljd
 魔界	mljdo
@@ -74317,7 +74342,8 @@ sort: original
 扭得	nqde
 牛蛋	nqdf
 纽带	nqdh
-牛犊	nqdj
+牛肚	nqdj
+牛犊	nqdju
 能者多劳	nqdl
 扭打	nqds
 牛大	nqdsu
@@ -76035,6 +76061,7 @@ sort: original
 剖析	pdxk
 浦东新区	pdxq
 撇下	pdxs
+配电箱	pdxv
 瞥向	pdxx
 跑多远	pdy
 撇油	pdyd
@@ -79238,6 +79265,7 @@ sort: original
 桥托	qctl
 瞧他	qcts
 侨团	qctt
+敲槌	qcwb
 千错万错	qcwc
 敲完	qcwf
 敲碗	qcwfo
@@ -85513,6 +85541,7 @@ sort: original
 强暴	qxbz
 驱邪避灾	qxbza
 襁褓	qxbzo
+抢菜	qxch
 枪刺	qxck
 抢错	qxcl
 清晰度	qxd
@@ -97559,6 +97588,7 @@ sort: original
 讨贼	tzzw
 吃不饱	wbb
 歪比巴卜	wbbb
+槌板	wbbf
 炊饼	wbbg
 吹逼	wbbk
 吹遍	wbbm
@@ -98356,6 +98386,7 @@ sort: original
 卫生条件	wetj
 车体	wetk
 车钿	wetm
+文生图	weto
 万事通	wetv
 丑是丑	wew
 车车	wewe
@@ -98883,10 +98914,12 @@ sort: original
 无功受禄	wgel
 五光十色	wges
 吃个饭	wgf
+吃干饭	wgf
 五谷丰登	wgfd
 揣着	wgfe
 揣琢	wgfl
-吃干饭	wgfo
+晚高峰	wgfo
+午高峰	wgfu
 踹飞	wgfw
 温故知新	wgfx
 吃个够	wgg
@@ -99481,6 +99514,7 @@ sort: original
 武者	wjfev
 午饭	wjff
 无反	wjffv
+无债	wjfh
 武夫	wjfj
 持久之计	wjfji
 刎颈之交	wjfju
@@ -107783,6 +107817,7 @@ sort: original
 雪团	xhtt
 血统	xhty
 哀痛	xhtyo
+学童	xhtyoo
 艾涛	xhtz
 雪桃	xhtzv
 先和我	xhw
@@ -122815,10 +122850,11 @@ sort: original
 总干事	zge
 遵规守纪	zgej
 坐骨神经	zgeji
-最高分	zgf
-最高峰	zgf
+早高峰	zgf
 子供番	zgfa
 最固执	zgfo
+最高分	zgfo
+最高峰	zgfoo
 曾国藩	zgfoi
 自供状	zgfu
 自告奋勇	zgfy
