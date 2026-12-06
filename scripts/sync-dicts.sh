@@ -4,14 +4,16 @@
 # Usage: sync-dicts.sh --name <name> --source <owner/repo> --commit <sha> [--commit ...]
 #                      --map <upstream:keydo> [--map ...] [--badge] [--output <dir>] [--publish]
 #
-# Each upstream commit is synced on top of the previous one. Without --publish, the changes are left staged
-# for local review. With --publish, each upstream commit becomes a bot-signed commit created via the GitHub
-# REST API (needs GH_TOKEN of a GitHub App and GITHUB_REPOSITORY), chained on top of HEAD but not on any branch.
+# The upstream commits (oldest first) are merged into one diff from the parent of the oldest to the newest,
+# so the skill runs once per dictionary and changes that cancel out upstream never reach Keydo. Without
+# --publish, the changes are left staged for local review. With --publish, they become one bot-signed commit
+# created via the GitHub REST API (needs GH_TOKEN of a GitHub App and GITHUB_REPOSITORY), on top of HEAD but
+# not on any branch. Its message lists every upstream commit as "@<short-sha>".
 #
 # --badge also updates the KeyTao badge in README.md, for syncs from KeyTao.
 #
-# --output collects the results: commits.md (a markdown table row per synced commit), report.txt (the skill
-# output), and with --publish, head (the last signed commit) and latest (the newest synced upstream commit).
+# --output collects the results: commits.md (a markdown table row per upstream commit), report.txt (the skill
+# output), and with --publish, head (the signed commit) and latest (the newest upstream commit).
 set -euo pipefail
 
 REPO_ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
@@ -69,7 +71,7 @@ if [[ ${PUBLISH} -eq 1 && ( -z "${GH_TOKEN:-}" || -z "${GITHUB_REPOSITORY:-}" ) 
     exit 1
 fi
 
-# Every upstream commit is synced on top of the previous one, so start from a clean slate
+# Only the sync changes may end up in the commit, so start from a clean slate
 if [[ -n $(git status --porcelain --untracked-files=no) ]]; then
     echo "🔴 The working tree has uncommitted changes." >&2
     exit 1
@@ -144,8 +146,7 @@ for PAIR in "${DICT_MAP[@]}"; do
     DICT_TARGETS+=("${PAIR#*:}")
 done
 
-PARENT_SHA=$(git rev-parse HEAD)
-LATEST_SHA=""
+SHAS=()
 
 for COMMIT in "${COMMITS[@]}"; do
     if ! SHA=$(git -C "${SOURCE_DIR}" rev-parse --verify --quiet "${COMMIT}^{commit}"); then
@@ -153,67 +154,79 @@ for COMMIT in "${COMMITS[@]}"; do
         exit 1
     fi
 
-    SHORT=${SHA:0:7}
-    SUBJECT=$(git -C "${SOURCE_DIR}" log -1 --format=%s "${SHA}")
-    DIFF="${WORK_DIR}/${SHORT}.diff"
-
-    echo "🟣 Syncing ${SHORT} (${SUBJECT})..."
-    git -C "${SOURCE_DIR}" diff --no-color --no-ext-diff --no-renames "${SHA}^1" "${SHA}" > "${DIFF}"
-
-    {
-        echo "# ${SHORT} ${SUBJECT}"
-
-        for PAIR in "${DICT_MAP[@]}"; do
-            python3 -I .claude/skills/sync-dicts/sync-dicts.py "${DIFF}" "${PAIR%%:*}" "${PAIR#*:}"
-        done
-
-        # Upstream dictionaries without a mapping are reported for a manual decision
-        grep '^diff --git' "${DIFF}" | awk '{print substr($4, 3)}' | grep -E '\.dict\.yaml$' |
-            grep -vxF -f <(printf '%s\n' "${DICT_MAP[@]%%:*}") | sed 's/.*/  UNMAPPED & (not synced, needs a manual decision)/' || true
-
-        echo
-    } | tee -a "${OUTPUT_DIR}/report.txt"
-
-    # Only dictionary changes count, a badge bump alone is not worth a commit
-    if git diff --quiet -- "${DICT_TARGETS[@]}"; then
-        echo "🟡 ${SHORT} (${SUBJECT}) brought no changes to Keydo dictionaries. Skipped."
-        continue
-    fi
-
-    # The tag pointing at the commit updates the badge (as the skill does), the earliest tag containing it is linked
-    RELEASE=$(git -C "${SOURCE_DIR}" tag --list 'v*' --contains "${SHA}" --sort=v:refname | sed -n 1p)
-    RELEASE_LINK=""
-
-    if [[ -n "${RELEASE}" ]]; then
-        RELEASE_LINK="[${RELEASE}](https://github.com/${SOURCE_REPO}/releases/tag/${RELEASE})"
-    fi
-
-    if [[ ${BADGE} -eq 1 ]]; then
-        update_badge "${SHORT}" "$(git -C "${SOURCE_DIR}" tag --list 'v*' --points-at "${SHA}" --sort=v:refname | sed -n 1p)"
-    fi
-
-    echo "| [\`${SHORT}\`](https://github.com/${SOURCE_REPO}/commit/${SHA}) | ${SUBJECT//|/\\|} | ${RELEASE_LINK} |" >> "${OUTPUT_DIR}/commits.md"
-
-    if [[ ${PUBLISH} -eq 1 ]]; then
-        signed_commit "Sync dictionaries from ${SOURCE_NAME} @${SHORT}"
-        echo "🟣 Synced ${SHORT} as signed commit ${PARENT_SHA:0:7}!"
-    else
-        echo "🟣 Synced ${SHORT}!"
-    fi
-
-    git add -u
-    LATEST_SHA="${SHA}"
+    SHAS+=("${SHA}")
 done
 
-if [[ -z "${LATEST_SHA}" ]]; then
+FIRST_SHA="${SHAS[0]}"
+LATEST_SHA="${SHAS[${#SHAS[@]}-1]}"
+LATEST_SHORT=${LATEST_SHA:0:7}
+
+# Safety net: the merged diff only makes sense for commits on one line of history, oldest first
+if ! git -C "${SOURCE_DIR}" merge-base --is-ancestor "${FIRST_SHA}" "${LATEST_SHA}"; then
+    echo "🔴 Commit ${FIRST_SHA:0:7} is not an ancestor of ${LATEST_SHORT}, so the commits cannot be merged in order." >&2
+    exit 1
+fi
+
+DIFF="${WORK_DIR}/merged.diff"
+git -C "${SOURCE_DIR}" diff --no-color --no-ext-diff --no-renames "${FIRST_SHA}^1" "${LATEST_SHA}" > "${DIFF}"
+
+{
+    for SHA in "${SHAS[@]}"; do
+        SUBJECT=$(git -C "${SOURCE_DIR}" log -1 --format=%s "${SHA}")
+        echo "# ${SHA:0:7} ${SUBJECT}"
+
+        # The earliest release containing the commit, linked in the PR
+        RELEASE=$(git -C "${SOURCE_DIR}" tag --list 'v*' --contains "${SHA}" --sort=v:refname | sed -n 1p)
+        RELEASE_LINK="Upcoming Release"
+
+        if [[ -n "${RELEASE}" ]]; then
+            RELEASE_LINK="[${RELEASE}](https://github.com/${SOURCE_REPO}/releases/tag/${RELEASE})"
+        fi
+
+        echo "| [\`${SHA:0:7}\`](https://github.com/${SOURCE_REPO}/commit/${SHA}) | ${SUBJECT//|/\\|} | ${RELEASE_LINK} |" >> "${OUTPUT_DIR}/commits.md"
+    done
+
+    echo "🟣 Syncing the merged changes of ${#SHAS[@]} ${SOURCE_NAME} commit(s)..." >&2
+
+    for PAIR in "${DICT_MAP[@]}"; do
+        python3 -I .claude/skills/sync-dicts/sync-dicts.py "${DIFF}" "${PAIR%%:*}" "${PAIR#*:}"
+    done
+
+    # Upstream dictionaries without a mapping are reported for a manual decision
+    grep '^diff --git' "${DIFF}" | awk '{print substr($4, 3)}' | grep -E '\.dict\.yaml$' |
+        grep -vxF -f <(printf '%s\n' "${DICT_MAP[@]%%:*}") | sed 's/.*/  UNMAPPED & (not synced, needs a manual decision)/' || true
+} | tee "${OUTPUT_DIR}/report.txt"
+
+# Only dictionary changes count, a badge bump alone is not worth a commit
+if git diff --quiet -- "${DICT_TARGETS[@]}"; then
     echo "🟡 ${SOURCE_NAME} dictionary updates found, but already match Keydo!"
     exit 0
 fi
 
+# The tag pointing at the newest commit updates the badge (as the skill does)
+if [[ ${BADGE} -eq 1 ]]; then
+    update_badge "${LATEST_SHORT}" "$(git -C "${SOURCE_DIR}" tag --list 'v*' --points-at "${LATEST_SHA}" --sort=v:refname | sed -n 1p)"
+fi
+
 if [[ ${PUBLISH} -eq 0 ]]; then
+    git add -u
     echo "🟢 ${SOURCE_NAME} dictionary updates are staged for review!"
     exit 0
 fi
+
+MESSAGE="Sync dictionaries from ${SOURCE_NAME} @${LATEST_SHORT}"
+
+# List every merged upstream commit, so each of them can be told apart as synced later
+if [[ ${#SHAS[@]} -gt 1 ]]; then
+    MESSAGE+=$'\n'
+
+    for SHA in "${SHAS[@]}"; do
+        MESSAGE+=$'\n'"- @${SHA:0:7} $(git -C "${SOURCE_DIR}" log -1 --format=%s "${SHA}")"
+    done
+fi
+
+PARENT_SHA=$(git rev-parse HEAD)
+signed_commit "${MESSAGE}"
 
 echo "${PARENT_SHA}" > "${OUTPUT_DIR}/head"
 echo "${LATEST_SHA}" > "${OUTPUT_DIR}/latest"

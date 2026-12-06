@@ -58,18 +58,14 @@ jobs:
                     SHORT=${SHA:0:7}
                     SUBJECT=$(git -C "${KEYTAO_DIR}" log -1 --format=%s "${SHA}")
 
-                    if [[ -z "${INPUT_COMMIT}" && "${SUBJECT}" != "Update dictionaries"* ]]; then
-                      echo "🟡 Skipping ${SHORT} (${SUBJECT}): not a dictionary update commit"
-                      continue
-                    fi
-
                     if ! git -C "${KEYTAO_DIR}" diff-tree --no-commit-id --name-only -r -m "${SHA}" | grep -E '\.dict\.yaml$' > /dev/null; then
                       echo "🟡 Skipping ${SHORT} (${SUBJECT}): no changes made to dictionaries"
                       continue
                     fi
 
                     # Safety net: skip commits already synced on main or waiting in an open sync branch
-                    if [[ -n $(git log --all --format=%H --fixed-strings --regexp-ignore-case --grep="Sync dictionaries from KeyTao @${SHORT}") ]]; then
+                    # A sync commit names every merged KeyTao commit as "@<short-sha>" in its subject or body
+                    if [[ -n $(git log --all --format=%H --fixed-strings --regexp-ignore-case --all-match --grep="Sync dictionaries from KeyTao" --grep="@${SHORT}") ]]; then
                       echo "🟡 Skipping ${SHORT} (${SUBJECT}): dictionaries already synced"
                       continue
                     fi
