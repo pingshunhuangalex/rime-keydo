@@ -29,6 +29,9 @@ on:
             commits:
                 description: 'A markdown table row (commit, message, release) per synced upstream commit'
                 value: ${{ jobs.dicts.outputs.commits }}
+            summary:
+                description: 'A markdown table row of counts (added, skipped, deleted, absent, duplicate) per Keydo dictionary'
+                value: ${{ jobs.dicts.outputs.summary }}
             report:
                 description: 'The sync-dicts skill output for every upstream commit'
                 value: ${{ jobs.dicts.outputs.report }}
@@ -42,6 +45,7 @@ jobs:
             head: ${{ steps.sync-dicts.outputs.head }}
             latest: ${{ steps.sync-dicts.outputs.latest }}
             commits: ${{ steps.sync-dicts.outputs.commits }}
+            summary: ${{ steps.sync-dicts.outputs.summary }}
             report: ${{ steps.sync-dicts.outputs.report }}
         steps:
             - name: Generate bot token
@@ -86,5 +90,6 @@ jobs:
                     echo "head=$(cat "${OUTPUT_DIR}/head" 2> /dev/null || true)"
                     echo "latest=$(cat "${OUTPUT_DIR}/latest" 2> /dev/null || true)"
                     echo "commits<<EOF_COMMITS"; cat "${OUTPUT_DIR}/commits.md"; echo "EOF_COMMITS"
+                    echo "summary<<EOF_SUMMARY"; cat "${OUTPUT_DIR}/summary.md"; echo "EOF_SUMMARY"
                     echo "report<<EOF_REPORT"; cat "${OUTPUT_DIR}/report.txt"; echo "EOF_REPORT"
                   } >> "$GITHUB_OUTPUT"

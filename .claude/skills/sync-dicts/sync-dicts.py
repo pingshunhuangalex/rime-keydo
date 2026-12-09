@@ -46,13 +46,13 @@ def main(diff, upstream, target):
     start = lines.index('...') + 1
     existing = {row(l) for l in lines[start:]} - {None}
 
-    marked = []
-    to_mark = set(dels) - set(adds)
+    deleted = []
+    to_delete = set(dels) - set(adds)
     for i in range(start, len(lines)):
         r = row(lines[i])
-        if r in to_mark and not lines[i].endswith(MARK):
+        if r in to_delete and not lines[i].endswith(MARK):
             lines[i] += MARK
-            marked.append(lines[i])
+            deleted.append(lines[i])
 
     added, skipped = [], []
     for text, code in adds:
@@ -85,12 +85,12 @@ def main(diff, upstream, target):
                 dup_groups.append([lines[i].removesuffix(DUP) for i in idx])
 
     open(target, 'w', encoding='utf-8').write('\n'.join(lines))
-    missing = sorted(to_mark - existing)
+    missing = sorted(to_delete - existing)
     print(f'{target}: added={len(added)} skipped={len(skipped)} '
-          f'marked={len(marked)} removed-upstream-but-absent={len(missing)}'
+          f'deleted={len(deleted)} removed-upstream-but-absent={len(missing)}'
           f' duplicate-groups={len(dup_groups)}')
-    for l in marked:
-        print('  MARKED ', l.removesuffix(MARK))
+    for l in deleted:
+        print('  DELETED', l.removesuffix(MARK))
     for t, c in missing:
         print('  ABSENT ', f'{t}\t{c}')
     for g in dup_groups:

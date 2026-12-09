@@ -70,7 +70,7 @@ jobs:
                       continue
                     fi
 
-                    echo "🟣 Found ${SHORT} (${SUBJECT})"
+                    echo "🟣 Checking ${SHORT} (${SUBJECT})..."
                     COMMITS="${COMMITS} ${SHA}"
                   done
 
@@ -83,7 +83,7 @@ jobs:
                     echo "🟢 New KeyTao dictionary updates detected!"
                   fi
 
-    sync-keytao-dicts:
+    sync-keytao:
         needs: check-commits
         if: needs.check-commits.outputs.skip == 'false'
         uses: ./.github/workflows/_sync-dicts.yaml
@@ -98,13 +98,13 @@ jobs:
 
     open-pr:
         runs-on: ubuntu-latest
-        needs: sync-keytao-dicts
-        if: needs.sync-keytao-dicts.outputs.head != ''
+        needs: sync-keytao
+        if: needs.sync-keytao.outputs.head != ''
         permissions:
             contents: read # Branches and PRs use the bot token instead
         env:
-            HEAD_SHA: ${{ needs.sync-keytao-dicts.outputs.head }}
-            LATEST_SHA: ${{ needs.sync-keytao-dicts.outputs.latest }}
+            HEAD_SHA: ${{ needs.sync-keytao.outputs.head }}
+            LATEST_SHA: ${{ needs.sync-keytao.outputs.latest }}
         steps:
             - name: Generate bot token
               id: app-token
@@ -122,6 +122,8 @@ jobs:
                   GH_TOKEN: ${{ steps.app-token.outputs.token }}
               run: |
                   # Create the sync branch, named after the date and SHA of the newest synced KeyTao commit
+                  echo "🟣 Creating a sync branch..."
+
                   COMMIT_DATE=$(gh api "repos/${KEYTAO_REPO}/commits/${LATEST_SHA}" --jq '.commit.committer.date')
                   DATE=$(tr '-' '.' <<< "${COMMIT_DATE:0:10}")
                   BRANCH="sync-keytao-dicts/${DATE}-${LATEST_SHA:0:7}"
@@ -135,17 +137,20 @@ jobs:
 
             - name: Generate the sync PR description
               env:
-                  SYNC_COMMITS: ${{ needs.sync-keytao-dicts.outputs.commits }}
-                  SYNC_REPORT: ${{ needs.sync-keytao-dicts.outputs.report }}
+                  SYNC_COMMITS: ${{ needs.sync-keytao.outputs.commits }}
+                  SYNC_SUMMARY: ${{ needs.sync-keytao.outputs.summary }}
+                  SYNC_REPORT: ${{ needs.sync-keytao.outputs.report }}
               run: |
                   # Generate PR description from the dictionary sync template
-                  envsubst '${SYNC_COMMITS} ${SYNC_REPORT}' < .github/templates/SYNC_KEYTAO_DICTS_TEMPLATE.md > ${{ runner.temp }}/SYNC_KEYTAO_DICTS.md
+                  envsubst '${SYNC_COMMITS} ${SYNC_SUMMARY} ${SYNC_REPORT}' < .github/templates/SYNC_KEYTAO_DICTS_TEMPLATE.md > ${{ runner.temp }}/SYNC_KEYTAO_DICTS.md
 
             - name: Open the sync PR
               env:
                   GH_TOKEN: ${{ steps.app-token.outputs.token }}
               run: |
                   # Open the sync PR for review
+                  echo "🟣 Opening a sync PR..."
+
                   PR_URL=$(gh pr create \
                     --base "${{ github.ref_name }}" \
                     --head "${{ steps.sync-branch.outputs.branch }}" \

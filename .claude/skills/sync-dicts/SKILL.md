@@ -41,7 +41,7 @@ If the commit changes any other upstream dict (e.g. `keytao.english.dict.yaml`),
      The tag is shown as `refs/tags/v1.4.3` or `refs/tags/v1.4.3^{}`. Drop the `refs/tags/v` prefix and any `^{}` suffix, which leaves `1.4.3`.
    - Set the `alt` text to the 7-character short SHA and the version in the badge URL to that number. Don't touch the rest of the line.
    - If no tag points at the commit (a commit between releases), update only the short SHA, keep the current version, and tell the user.
-5. Report to the user, per file: how many rows were added, skipped (already present) and marked, with each marked row's line number as a clickable link. Also list each duplicate group (the script's `DUP` lines), with every row's line number as a clickable link. Also list the removed-upstream rows that Keydo didn't have, and the badge's old and new SHA and version (or that the badge was skipped because the commit isn't from `xkinput/KeyTao`).
+5. Report to the user, per file: how many rows were added, skipped (already present) and deleted (marked `# TO-DELETE` for review, the script's `DELETED` lines), with each deleted row's line number as a clickable link. Also list each duplicate group (the script's `DUP` lines), with every row's line number as a clickable link. Also list the removed-upstream rows that Keydo didn't have, and the badge's old and new SHA and version (or that the badge was skipped because the commit isn't from `xkinput/KeyTao`).
 
 ## Rules
 

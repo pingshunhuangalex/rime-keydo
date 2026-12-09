@@ -12,8 +12,9 @@
 #
 # --badge also updates the KeyTao badge in README.md, for syncs from KeyTao.
 #
-# --output collects the results: commits.md (a markdown table row per upstream commit), report.txt (the skill
-# output), and with --publish, head (the signed commit) and latest (the newest upstream commit).
+# --output collects the results: commits.md (a markdown table row per upstream commit), summary.md (a markdown
+# table row of counts per Keydo dictionary), report.txt (the skill output per Keydo dictionary), and with --publish, head (the signed commit) and latest (the newest
+# upstream commit).
 set -euo pipefail
 
 REPO_ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
@@ -84,6 +85,7 @@ trap 'rm -rf "${WORK_DIR}"' EXIT
 
 mkdir -p "${OUTPUT_DIR}"
 : > "${OUTPUT_DIR}/commits.md"
+: > "${OUTPUT_DIR}/summary.md"
 : > "${OUTPUT_DIR}/report.txt"
 rm -f "${OUTPUT_DIR}/head" "${OUTPUT_DIR}/latest"
 
@@ -170,31 +172,58 @@ fi
 DIFF="${WORK_DIR}/merged.diff"
 git -C "${SOURCE_DIR}" diff --no-color --no-ext-diff --no-renames "${FIRST_SHA}^1" "${LATEST_SHA}" > "${DIFF}"
 
+for SHA in "${SHAS[@]}"; do
+    SUBJECT=$(git -C "${SOURCE_DIR}" log -1 --format=%s "${SHA}")
+
+    # The earliest release containing the commit, linked in the PR
+    RELEASE=$(git -C "${SOURCE_DIR}" tag --list 'v*' --contains "${SHA}" --sort=v:refname | sed -n 1p)
+    RELEASE_LINK="Upcoming Release"
+
+    if [[ -n "${RELEASE}" ]]; then
+        RELEASE_LINK="[${RELEASE}](https://github.com/${SOURCE_REPO}/releases/tag/${RELEASE})"
+    fi
+
+    echo "| [\`${SHA:0:7}\`](https://github.com/${SOURCE_REPO}/commit/${SHA}) | ${SUBJECT//|/\\|} | ${RELEASE_LINK} |" >> "${OUTPUT_DIR}/commits.md"
+done
+
+if [[ ${#SHAS[@]} -eq 1 ]]; then
+    echo "🟣 Syncing the changes of 1 ${SOURCE_NAME} commit..."
+else
+    echo "🟣 Syncing the merged changes of ${#SHAS[@]} ${SOURCE_NAME} commits..."
+fi
+
+# Report each Keydo dictionary: its path, the listed rows, then the counts with the numbers aligned
 {
-    for SHA in "${SHAS[@]}"; do
-        SUBJECT=$(git -C "${SOURCE_DIR}" log -1 --format=%s "${SHA}")
-        echo "# ${SHA:0:7} ${SUBJECT}"
+    for PAIR in "${DICT_MAP[@]}"; do
+        RESULT=$(python3 -I .claude/skills/sync-dicts/sync-dicts.py "${DIFF}" "${PAIR%%:*}" "${PAIR#*:}")
+        ROWS=$(tail -n +2 <<< "${RESULT}" | sed 's/^  //')
 
-        # The earliest release containing the commit, linked in the PR
-        RELEASE=$(git -C "${SOURCE_DIR}" tag --list 'v*' --contains "${SHA}" --sort=v:refname | sed -n 1p)
-        RELEASE_LINK="Upcoming Release"
+        # The skill's summary line: "<file>: added=N skipped=N deleted=N removed-upstream-but-absent=N duplicate-groups=N"
+        COUNTS=($(head -1 <<< "${RESULT}" |
+            sed -E 's/.*added=([0-9]+) skipped=([0-9]+) deleted=([0-9]+) removed-upstream-but-absent=([0-9]+) duplicate-groups=([0-9]+).*/\1 \2 \3 \4 \5/'))
+        LABELS=("Added:" "Skipped:" "Deleted:" "Absent:" "Duplicate:")
+        WIDTH=$(printf '%s\n' "${COUNTS[@]}" | awk '{ if (length > w) w = length } END { print w }')
 
-        if [[ -n "${RELEASE}" ]]; then
-            RELEASE_LINK="[${RELEASE}](https://github.com/${SOURCE_REPO}/releases/tag/${RELEASE})"
+        echo "${PAIR#*:}"
+        echo
+
+        if [[ -n "${ROWS}" ]]; then
+            echo "${ROWS}"
+            echo
         fi
 
-        echo "| [\`${SHA:0:7}\`](https://github.com/${SOURCE_REPO}/commit/${SHA}) | ${SUBJECT//|/\\|} | ${RELEASE_LINK} |" >> "${OUTPUT_DIR}/commits.md"
-    done
+        echo "| \`${PAIR#*:}\` | ${COUNTS[0]} | ${COUNTS[1]} | ${COUNTS[2]} | ${COUNTS[3]} | ${COUNTS[4]} |" >> "${OUTPUT_DIR}/summary.md"
 
-    echo "🟣 Syncing the merged changes of ${#SHAS[@]} ${SOURCE_NAME} commit(s)..." >&2
+        for i in "${!LABELS[@]}"; do
+            printf '%-10s %*s\n' "${LABELS[$i]}" "${WIDTH}" "${COUNTS[$i]}"
+        done
 
-    for PAIR in "${DICT_MAP[@]}"; do
-        python3 -I .claude/skills/sync-dicts/sync-dicts.py "${DIFF}" "${PAIR%%:*}" "${PAIR#*:}"
+        echo
     done
 
     # Upstream dictionaries without a mapping are reported for a manual decision
     grep '^diff --git' "${DIFF}" | awk '{print substr($4, 3)}' | grep -E '\.dict\.yaml$' |
-        grep -vxF -f <(printf '%s\n' "${DICT_MAP[@]%%:*}") | sed 's/.*/  UNMAPPED & (not synced, needs a manual decision)/' || true
+        grep -vxF -f <(printf '%s\n' "${DICT_MAP[@]%%:*}") | sed 's/.*/UNMAPPED & (not synced, needs a manual decision)/' || true
 } | tee "${OUTPUT_DIR}/report.txt"
 
 # Only dictionary changes count, a badge bump alone is not worth a commit
