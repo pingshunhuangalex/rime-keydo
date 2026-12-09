@@ -155,6 +155,7 @@ jobs:
                     --base "${{ github.ref_name }}" \
                     --head "${{ steps.sync-branch.outputs.branch }}" \
                     --title "${{ steps.sync-branch.outputs.title }}" \
+                    --label dictionary \
                     --body-file "${{ runner.temp }}/SYNC_KEYTAO_DICTS.md")
 
                   echo "🟢 Sync PR is ready for review: ${PR_URL}"
