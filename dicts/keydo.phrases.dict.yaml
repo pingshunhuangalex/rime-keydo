@@ -5127,6 +5127,7 @@ sort: original
 版权方	bqfu
 不强制	bqfv
 不奇怪	bqg
+笔趣阁	bqgu
 不粘锅	bqgv
 薄情寡义	bqgy
 毕其功于一役	bqgyv
@@ -10348,6 +10349,7 @@ sort: original
 掉地	dcdk
 掉电	dcdm
 调档	dcdp
+掉档	dcdpi
 吊灯	dcdr
 吊打	dcds
 掉段	dcdt
@@ -12089,6 +12091,7 @@ sort: original
 订好	dghz
 定好	dghzo
 顶好	dghzv
+顶号	dghzvo
 大工程	dgj
 定金	dgjb
 盯紧	dgjbi
@@ -17432,6 +17435,7 @@ sort: original
 盗墓	dzmj
 稻米	dzmk
 倒模	dzml
+刀模	dzmla
 刀面	dzmm
 道门	dzmn
 倒忙	dzmp
@@ -20303,6 +20307,7 @@ sort: original
 竖立	ejlki
 数理	ejlko
 数里	ejlkoi
+鼠李	ejlku
 树立	ejlkv
 输理	ejlkvv
 数落	ejll
@@ -20531,6 +20536,7 @@ sort: original
 熟极而流	ejxlo
 生产效率	ejxlu
 竖线	ejxm
+市井小民	ejxmo
 身家性命	ejxmu
 神经性	ejxo
 时间性	ejxoo
@@ -20999,6 +21005,7 @@ sort: original
 视奸	ekjmo
 施建	ekjmoa
 识见	ekjmoi
+嗜碱	ekjmov
 十件	ekjmu
 失检	ekjmuv
 事件	ekjmv
@@ -21253,6 +21260,7 @@ sort: original
 石蕊	ekrb
 食肉	ekrd
 湿热	ekre
+嗜热	ekreo
 释然	ekrf
 使然	ekrfi
 驶入	ekrj
@@ -21291,6 +21299,7 @@ sort: original
 誓死	ekski
 失算	ekst
 试算	eksto
+嗜酸	ekstov
 石笋	eksw
 试送	eksy
 收款台	ekt
@@ -21724,6 +21733,7 @@ sort: original
 说他	elts
 说她	eltso
 生灵涂炭	eltt
+鼠李糖	eltu
 说通	elty
 水来土掩	eltya
 世另我	elw
@@ -23162,7 +23172,8 @@ sort: original
 生单	erdfuo
 升顶	erdg
 生日蛋糕	erdgu
-声带	erdh
+圣代	erdh
+声带	erdhv
 牲犊	erdj
 胜地	erdk
 圣地	erdka
@@ -35809,6 +35820,7 @@ sort: original
 孤帆	gjff
 过程之中	gjffv
 古宅	gjfh
+国际服	gjfi
 辜负	gjfj
 姑父	gjfja
 过江之鲫	gjfjv
@@ -36489,6 +36501,7 @@ sort: original
 管理局	glj
 裹紧	gljb
 过紧	gljbv
+国窖	gljc
 国脚	gljc
 果胶	gljci
 国教	gljciu
@@ -36837,7 +36850,8 @@ sort: original
 广顺	gmew
 伽马射线	gmex
 光明中	gmf
-光锥	gmfb
+光追	gmfb
+光锥	gmfbi
 广州	gmfd
 光轴	gmfdi
 感冒发烧	gmfe
@@ -40518,6 +40532,7 @@ sort: original
 会呀	hbys
 会员	hbyt
 很必要	hbyu
+后鼻音	hbyuu
 会用	hbyy
 汇编语言	hbyya
 毫不犹豫	hbyyo
@@ -44150,6 +44165,7 @@ sort: original
 花朵	hqdli
 花点	hqdm
 花店	hqdmi
+滑档	hqdp
 华灯	hqdr
 花灯	hqdri
 华大	hqds
@@ -55416,6 +55432,7 @@ sort: original
 假钱	jsqmi
 夹钳	jsqmv
 加震	jsqn
+决赛圈	jsqo
 家长	jsqp
 假球	jsqq
 家政	jsqr
@@ -60588,6 +60605,7 @@ sort: original
 狂想曲	kxqu
 苦心人	kxr
 狂热	kxre
+苦杏仁	kxri
 旷日	kxrk
 狂人	kxrn
 苦行僧	kxs
@@ -66311,6 +66329,7 @@ sort: original
 抡拳	lwqt
 类群	lwqw
 垒墙	lwqx
+勒肉	lwrd
 冷嘲热讽	lwrf
 沦入	lwrj
 雷日	lwrk
@@ -71306,6 +71325,7 @@ sort: original
 马修	msxq
 马下	msxs
 码选	msxt
+妈诶	msxw
 马熊	msxy
 马殷	msyb
 麻油	msyd
@@ -74373,6 +74393,7 @@ sort: original
 牛耕	nqgr
 牛倌	nqgt
 年轻化	nqh
+牛河	nqhe
 牛黄	nqhm
 鸟枪换炮	nqhp
 牛黄	nqhx
@@ -79070,6 +79091,7 @@ sort: original
 勤于	qbyl
 祛病延年	qbyn
 请不要	qbyo
+前鼻音	qbyou
 沁阳	qbyp
 亲缘	qbyt
 区别于	qbyv
@@ -81093,6 +81115,7 @@ sort: original
 却仍	qhrr
 震撼人心	qhrx
 赭黄色	qhs
+缺色	qhse
 斋宿	qhsj
 秋后算账	qhsq
 斋僧	qhsr
@@ -91862,7 +91885,8 @@ sort: original
 退点	tbdm
 听不懂	tbdo
 听不到	tbdov
-退党	tbdp
+退档	tbdp
+退党	tbdpa
 推断	tbdt
 腿短	tbdtu
 特别大	tbdu
@@ -108503,6 +108527,7 @@ sort: original
 西餐	xkcf
 洗菜	xkch
 信口雌黄	xkchi
+惜才	xkcho
 系辞	xkck
 细锉	xkcl
 洗擦	xkcs
@@ -109311,14 +109336,15 @@ sort: original
 斜拉桥	xlqi
 虚竹	xlqj
 续期	xlqk
-序曲	xlql
-笑了起来	xlqlu
+笑了起来	xlql
+序曲	xlqlo
 圩区	xlqlv
 续签	xlqm
 圩镇	xlqn
 序章	xlqp
 虚张	xlqpi
 需求	xlqq
+奥乐齐	xlqu
 按劳取酬	xlqw
 心理障碍	xlqx
 享乐主义	xlqy
@@ -112943,6 +112969,7 @@ sort: original
 奥博	xzbl
 心脏病	xzbo
 澳北	xzbw
+坳背	xzbwv
 敖包	xzbz
 二字词	xzc
 敖仓	xzcp
@@ -114349,6 +114376,7 @@ sort: original
 忧色	ydseo
 右三	ydsf
 约定俗成	ydsj
+油酥	ydsja
 由苏	ydsji
 有似	ydsk
 游丝	ydska
@@ -118390,6 +118418,7 @@ sort: original
 余粮	yllx
 余量	yllxi
 雨量	yllxv
+瑜亮	yllxvo
 鱼龙	ylly
 裕隆	yllyo
 玉龙	yllyv
@@ -119015,6 +119044,7 @@ sort: original
 羊羹	ypgr
 洋馆	ypgt
 阳关	ypgta
+压迫感	ypgv
 佯攻	ypgy
 羊羔	ypgz
 银蓬花	yph
@@ -119689,7 +119719,8 @@ sort: original
 鸭苗	ysmc
 压蔓	ysmf
 雅名	ysmg
-崖墓	ysmj
+亚目	ysmj
+崖墓	ysmji
 哑谜	ysmk
 压模	ysml
 轧棉	ysmm
@@ -120746,6 +120777,7 @@ sort: original
 医学家	yxjv
 元宵节	yxjvo
 元凶巨恶	yxjx
+游戏卡	yxk
 有隙可乘	yxkj
 有案可查	yxkw
 一系列	yxl
