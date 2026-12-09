@@ -2,7 +2,7 @@ name: Nightly Release
 
 on:
     schedule:
-        - cron: '0 20 * * *' # Run at 20:00 UTC (6:00 AM AEST)
+        - cron: '17 20 * * *' # Run at 20:17 UTC (6:17 AM AEST), off the top of the hour to reduce GitHub's schedule delays
     workflow_dispatch: # Allow manually triggering the workflow
 
 jobs:

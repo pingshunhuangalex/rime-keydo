@@ -2,7 +2,7 @@ name: Sync KeyTao Dictionaries
 
 on:
     schedule:
-        - cron: '0 3 * * *' # Run at 03:00 UTC (1:00 PM AEST)
+        - cron: '17 3 * * *' # Run at 03:17 UTC (1:17 PM AEST), off the top of the hour to reduce GitHub's schedule delays
     workflow_dispatch: # Allow manually triggering the workflow
         inputs:
             commit:
