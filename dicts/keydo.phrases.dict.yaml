@@ -23172,8 +23172,8 @@ sort: original
 生单	erdfuo
 升顶	erdg
 生日蛋糕	erdgu
-声带	erdh
-圣代	erdha
+圣代	erdh
+声带	erdhv
 牲犊	erdj
 胜地	erdk
 圣地	erdka
@@ -36501,9 +36501,9 @@ sort: original
 管理局	glj
 裹紧	gljb
 过紧	gljbv
+国窖	gljc
 国脚	gljc
 果胶	gljci
-国窖	gljcio
 国教	gljciu
 过节	gljd
 国界	gljdi
@@ -36850,8 +36850,8 @@ sort: original
 广顺	gmew
 伽马射线	gmex
 光明中	gmf
-光锥	gmfb
-光追	gmfbi
+光追	gmfb
+光锥	gmfbi
 广州	gmfd
 光轴	gmfdi
 感冒发烧	gmfe
@@ -74865,9 +74865,8 @@ sort: original
 那套	nstz
 拿车	nswe
 那车	nswea
-拿完	nswf	# DUPLICATE
+拿完	nswf
 那晚	nswfa
-拿完	nswfi	# DUPLICATE
 你死我活	nswh
 拿我	nswl
 拿稳	nswn
@@ -79092,7 +79091,7 @@ sort: original
 勤于	qbyl
 祛病延年	qbyn
 请不要	qbyo
-前鼻音	qbyo
+前鼻音	qbyou
 沁阳	qbyp
 亲缘	qbyt
 区别于	qbyv
@@ -91886,8 +91885,8 @@ sort: original
 退点	tbdm
 听不懂	tbdo
 听不到	tbdov
-退党	tbdp
-退档	tbdpa
+退档	tbdp
+退党	tbdpa
 推断	tbdt
 腿短	tbdtu
 特别大	tbdu
@@ -109337,8 +109336,8 @@ sort: original
 斜拉桥	xlqi
 虚竹	xlqj
 续期	xlqk
-序曲	xlql
-笑了起来	xlqlu
+笑了起来	xlql
+序曲	xlqlo
 圩区	xlqlv
 续签	xlqm
 圩镇	xlqn
@@ -118419,7 +118418,7 @@ sort: original
 余粮	yllx
 余量	yllxi
 雨量	yllxv
-瑜亮	yllxv
+瑜亮	yllxvo
 鱼龙	ylly
 裕隆	yllyo
 玉龙	yllyv
@@ -119720,7 +119719,6 @@ sort: original
 鸭苗	ysmc
 压蔓	ysmf
 雅名	ysmg
-崖墓	ysmj	# TO-DELETE
 亚目	ysmj
 崖墓	ysmji
 哑谜	ysmk
