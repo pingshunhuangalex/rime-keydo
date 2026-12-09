@@ -30,7 +30,7 @@ on:
                 description: 'A markdown table row (commit, message, release) per synced upstream commit'
                 value: ${{ jobs.dicts.outputs.commits }}
             summary:
-                description: 'A markdown table row of counts (added, skipped, deleted, absent, duplicate) per Keydo dictionary'
+                description: 'A markdown table row of counts (added, skipped, deleted, absent, duplicate, stacked) per Keydo dictionary'
                 value: ${{ jobs.dicts.outputs.summary }}
             report:
                 description: 'The sync-dicts skill output for every upstream commit'

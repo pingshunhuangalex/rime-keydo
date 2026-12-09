@@ -1,6 +1,6 @@
 ## KeyTao Dictionary Sync
 
-New and removed phrases from [KeyTao](https://github.com/xkinput/KeyTao) applied to Keydo's dictionaries. Removals and duplicates are only flagged, so nothing is lost until reviewed.
+New and removed phrases from [KeyTao](https://github.com/xkinput/KeyTao) applied to Keydo's dictionaries. Removals, duplicates and stacked codes are only flagged, so nothing is lost until reviewed.
 
 ### Sync Sources
 
@@ -10,15 +10,15 @@ ${SYNC_COMMITS}
 
 ### Review Checklist
 
-- [ ] Resolve every deleted row, marked `# TO-DELETE` (removed or recoded upstream)
+- [ ] Resolve every row marked `# DELETED` (removed or recoded upstream)
 - [ ] Resolve every row marked `# DUPLICATE` (same word with the same first 3 code letters, keep one)
-- [ ] Adjust the new rows to Keydo's coding conventions
-- [ ] Clear all `# TO-DELETE` and `# DUPLICATE` markers before merging, so Rime doesn't read them as weights
+- [ ] Resolve every row marked `# STACKED` (different words sharing the same code, decide their order or recode)
+- [ ] Clear all the markers before merging, so Rime can compile the schema properly
 
 ### Sync Report
 
-| Dictionary | Added | Skipped | Deleted | Absent | Duplicate |
-| :--------- | ----: | ------: | ------: | -----: | --------: |
+| Dictionary | Added | Skipped | Deleted | Absent | Duplicate | Stacked |
+| :--------- | ----: | ------: | ------: | -----: | --------: | ------: |
 ${SYNC_SUMMARY}
 
 <details>

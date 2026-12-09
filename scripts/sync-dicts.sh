@@ -198,10 +198,11 @@ fi
         RESULT=$(python3 -I .claude/skills/sync-dicts/sync-dicts.py "${DIFF}" "${PAIR%%:*}" "${PAIR#*:}")
         ROWS=$(tail -n +2 <<< "${RESULT}" | sed 's/^  //')
 
-        # The skill's summary line: "<file>: added=N skipped=N deleted=N removed-upstream-but-absent=N duplicate-groups=N"
+        # The skill's summary line:
+        # "<file>: added=N skipped=N deleted=N removed-upstream-but-absent=N duplicate-groups=N stacked-groups=N"
         COUNTS=($(head -1 <<< "${RESULT}" |
-            sed -E 's/.*added=([0-9]+) skipped=([0-9]+) deleted=([0-9]+) removed-upstream-but-absent=([0-9]+) duplicate-groups=([0-9]+).*/\1 \2 \3 \4 \5/'))
-        LABELS=("Added:" "Skipped:" "Deleted:" "Absent:" "Duplicate:")
+            sed -E 's/.*added=([0-9]+) skipped=([0-9]+) deleted=([0-9]+) removed-upstream-but-absent=([0-9]+) duplicate-groups=([0-9]+) stacked-groups=([0-9]+).*/\1 \2 \3 \4 \5 \6/'))
+        LABELS=("Added:" "Skipped:" "Deleted:" "Absent:" "Duplicate:" "Stacked:")
         WIDTH=$(printf '%s\n' "${COUNTS[@]}" | awk '{ if (length > w) w = length } END { print w }')
 
         echo "${PAIR#*:}"
@@ -212,7 +213,7 @@ fi
             echo
         fi
 
-        echo "| \`${PAIR#*:}\` | ${COUNTS[0]} | ${COUNTS[1]} | ${COUNTS[2]} | ${COUNTS[3]} | ${COUNTS[4]} |" >> "${OUTPUT_DIR}/summary.md"
+        echo "| \`${PAIR#*:}\` | ${COUNTS[0]} | ${COUNTS[1]} | ${COUNTS[2]} | ${COUNTS[3]} | ${COUNTS[4]} | ${COUNTS[5]} |" >> "${OUTPUT_DIR}/summary.md"
 
         for i in "${!LABELS[@]}"; do
             printf '%-10s %*s\n' "${LABELS[$i]}" "${WIDTH}" "${COUNTS[$i]}"
