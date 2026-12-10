@@ -6,7 +6,7 @@ on:
     workflow_dispatch: # Allow manually triggering the workflow
         inputs:
             commit:
-                description: 'KeyTao commit SHA to sync (leave empty to scan the past 24 hours)'
+                description: 'KeyTao commit SHA to sync up to, from the last synced commit (leave empty to sync up to the latest release)'
                 type: string
                 required: false
                 default: ''
@@ -31,25 +31,50 @@ jobs:
               with:
                   fetch-depth: 0 # Fetch all branches to detect commits that are already synced or awaiting review
 
-            - name: Check for KeyTao dictionary updates in the past 24 hours
+            - name: Check for new KeyTao dictionary updates
               id: commit-check
               env:
                   INPUT_COMMIT: ${{ inputs.commit }}
                   KEYTAO_DIR: ${{ runner.temp }}/keytao
               run: |
-                  # Check for KeyTao dictionary updates in the past 24 hours
+                  # Check for KeyTao dictionary updates since the last synced commit
                   echo "🟣 Cloning ${KEYTAO_REPO} history..."
 
                   git clone --quiet --filter=blob:none --no-checkout "https://github.com/${KEYTAO_REPO}.git" "${KEYTAO_DIR}"
 
-                  # Sync the requested commit if manually triggered, otherwise scan the last 24 hours (oldest first)
+                  # Scan up to the requested commit if manually triggered, otherwise up to the latest KeyTao release
                   if [[ -n "${INPUT_COMMIT}" ]]; then
-                    if ! CANDIDATES=$(git -C "${KEYTAO_DIR}" rev-parse --verify --quiet "${INPUT_COMMIT}^{commit}"); then
+                    if ! TARGET=$(git -C "${KEYTAO_DIR}" rev-parse --verify --quiet "${INPUT_COMMIT}^{commit}"); then
                       echo "🔴 Commit ${INPUT_COMMIT} does not exist in ${KEYTAO_REPO}."
                       exit 1
                     fi
+                    TARGET_NAME="${TARGET:0:7}"
                   else
-                    CANDIDATES=$(git -C "${KEYTAO_DIR}" log --since="24 hours ago" --reverse --format=%H -- "${KEYTAO_DICTS}")
+                    TARGET_NAME=$(git -C "${KEYTAO_DIR}" tag --list 'v[0-9]*.[0-9]*.[0-9]*' --sort=-v:refname | sed -n 1p) # Skip legacy tags like v90221
+                    if [[ -z "${TARGET_NAME}" ]]; then
+                      echo "🔴 No releases found in ${KEYTAO_REPO}."
+                      exit 1
+                    fi
+                    TARGET=$(git -C "${KEYTAO_DIR}" rev-parse "${TARGET_NAME}^{commit}")
+                  fi
+
+                  # Anchor on the newest KeyTao commit named by a sync commit on main or in an open sync PR branch
+                  # A sync commit names every merged KeyTao commit as "@<short-sha>" in its subject or body
+                  SYNCED=$(git log --all --format=%B --fixed-strings --regexp-ignore-case --grep="Sync dictionaries from KeyTao" | grep -oE '@[0-9a-f]{7,40}\b' | sort -u | sed 's/^@/^/') || true
+                  ANCHOR=""
+                  if [[ -n "${SYNCED}" ]]; then
+                    ANCHOR=$(grep -m 1 -f <(echo "${SYNCED}") < <(git -C "${KEYTAO_DIR}" rev-list --topo-order --all)) || true
+                  fi
+
+                  if [[ -n "${ANCHOR}" ]]; then
+                    echo "🟣 Scanning commits from ${ANCHOR:0:7} (last synced) to ${TARGET_NAME}..."
+                    CANDIDATES=$(git -C "${KEYTAO_DIR}" log --reverse --format=%H "${ANCHOR}..${TARGET}" -- "${KEYTAO_DICTS}")
+                  elif [[ -n "${INPUT_COMMIT}" ]]; then
+                    echo "🟡 No synced commit found. Syncing ${TARGET_NAME} only..."
+                    CANDIDATES="${TARGET}"
+                  else
+                    echo "🔴 No synced commit found. Run this workflow manually with a commit to sync first."
+                    exit 1
                   fi
 
                   COMMITS=""
@@ -64,7 +89,6 @@ jobs:
                     fi
 
                     # Safety net: skip commits already synced on main or waiting in an open sync branch
-                    # A sync commit names every merged KeyTao commit as "@<short-sha>" in its subject or body
                     if [[ -n $(git log --all --format=%H --fixed-strings --regexp-ignore-case --all-match --grep="Sync dictionaries from KeyTao" --grep="@${SHORT}") ]]; then
                       echo "🟡 Skipping ${SHORT} (${SUBJECT}): dictionaries already synced"
                       continue
@@ -76,7 +100,7 @@ jobs:
 
                   if [[ -z "${COMMITS}" ]]; then
                     echo "skip=true" >> "$GITHUB_OUTPUT"
-                    echo "🟡 No new KeyTao dictionary updates found. Keydo dictionaries are still up to date!"
+                    echo "🟡 No new dictionary updates found up to ${TARGET_NAME}. Keydo dictionaries are still up to date!"
                   else
                     echo "skip=false" >> "$GITHUB_OUTPUT"
                     echo "commits=${COMMITS# }" >> "$GITHUB_OUTPUT"
