@@ -1,9 +1,13 @@
 name: Nightly Release
 
 on:
-    schedule:
-        - cron: '17 20 * * *' # Run at 20:17 UTC (6:17 AM AEST), off the top of the hour to reduce GitHub's schedule delays
     workflow_dispatch: # Allow manually triggering the workflow
+        inputs:
+            force:
+                description: 'Publish a nightly release even if nothing changed since the last one'
+                type: boolean
+                required: false
+                default: false
 
 jobs:
     check-commits:
@@ -15,21 +19,31 @@ jobs:
             - name: Checkout code
               uses: actions/checkout@v6
               with:
-                  fetch-depth: 0 # Fetch full history to reliably check 24-hour commits
+                  fetch-depth: 0 # Fetch full history and tags to find the last released commit
 
-            - name: Check for new commits in the past 24 hours
+            - name: Check for new commits since the last nightly release
               id: commit-check
+              env:
+                  FORCE: ${{ inputs.force }}
               run: |
-                  # Check for new commits in the past 24 hours
+                  # Check for new commits since the last nightly release
                   echo "🟣 Checking commit history..."
 
-                  # Force run if manually triggered, otherwise check for commits in the last 24 hours
-                  if [[ -z $(git log --since="24 hours ago" --oneline) && "${{ github.event_name }}" != "workflow_dispatch" ]]; then
+                  # The latest nightly tag marks the last released commit
+                  LAST_TAG=$(git tag --list 'nightly-*' --sort=-creatordate | sed -n 1p)
+
+                  if [[ "${FORCE}" == "true" ]]; then
+                    echo "skip=false" >> "$GITHUB_OUTPUT"
+                    echo "🟢 Forced nightly release triggered!"
+                  elif [[ -z "${LAST_TAG}" ]]; then
+                    echo "skip=false" >> "$GITHUB_OUTPUT"
+                    echo "🟢 No previous nightly release found. Publishing the first one!"
+                  elif [[ -z $(git rev-list "${LAST_TAG}..HEAD") ]]; then
                     echo "skip=true" >> "$GITHUB_OUTPUT"
-                    echo "🟡 No new commits found in the last 24 hours. The existing release is still valid!"
+                    echo "🟡 No new commits found since ${LAST_TAG}. The existing release is still valid!"
                   else
                     echo "skip=false" >> "$GITHUB_OUTPUT"
-                    echo "🟢 New commits detected (or manual run triggered)!"
+                    echo "🟢 New commits detected since ${LAST_TAG}!"
                   fi
 
                   DATE=$(date +"%Y.%m.%d")
