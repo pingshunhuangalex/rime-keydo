@@ -24,7 +24,7 @@ ${SYNC_SUMMARY}
 <details>
     <summary>Sync Details</summary>
 
-```text
+```bash
 ${SYNC_REPORT}
 ```
 
