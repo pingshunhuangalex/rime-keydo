@@ -17516,9 +17516,9 @@ sort: original
 倒头	dztdi
 到头	dztdv
 倒坍	dztf
-到庭	dztg
-倒挺	dztgi
+倒挺	dztg
 到厅	dztgv
+到庭	dztgvo
 倒台	dzth
 低姿态	dzti
 盗图	dztj
@@ -20678,8 +20678,8 @@ sort: original
 食醋	ekcj
 十次	ekck
 誓词	ekcki
-诗词	ekcko	# STACKED
-实词	ekcko	# STACKED
+诗词	ekcko
+实词	ekckoo
 螫刺	ekckv
 失措	ekcl
 试错	ekclo
@@ -21892,7 +21892,6 @@ sort: original
 说梦话	emho
 神秘化	emhou
 双行	emhp
-爽滑	emhq
 双环	emht
 双簧	emhx
 双号	emhz
@@ -26929,7 +26928,6 @@ sort: original
 摘菜	fhch
 复合材料	fhcl
 寨村	fhcw
-止滑垫	fhd	# DELETED
 服化道	fhd
 发货单	fhda
 摘掉	fhdc
@@ -27678,8 +27676,8 @@ sort: original
 转进如风	fjrfv
 非常热	fjri
 佛家人	fjrio
-妇孺	fjrj
-腐乳	fjrjo
+腐乳	fjrj
+妇孺	fjrja
 副乳	fjrjv
 赴日	fjrk
 浮尘如空	fjrka
@@ -34009,8 +34007,8 @@ sort: original
 柜子	gbzk
 刽子	gbzki
 鬼子	gbzku
-贵作	gbzl
-跪坐	gbzlo
+跪坐	gbzl
+贵作	gbzli
 归葬	gbzp
 癸尊	gbzw
 刚愎自用	gbzy
@@ -41263,11 +41261,9 @@ sort: original
 河面	hemm
 火烧眉毛	hemmo
 阖门	hemn
-和马	hems	# DELETED
-荷马	hems
-河马	hemsa
-荷马	hemsi	# DELETED
-盒马	hemsia
+河马	hems
+盒马	hemsi
+荷马	hemsia
 和马	hemsu
 和美	hemw
 混水摸鱼	hemy
@@ -63665,8 +63661,6 @@ sort: original
 力竭	lkjd
 礼节	lkjdo
 历届	lkjdv
-立车	lkje
-礼车	lkjeo
 离境	lkjg
 离京	lkjgo
 历经	lkjgv
