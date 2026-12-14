@@ -774,6 +774,7 @@ sort: original
 博士生导师	beeeu
 避暑山庄	beef
 不失时机	beej
+巴氏杀菌	beeja
 博士生	beeu
 不少事	beev
 不受伤	beevu
@@ -6771,6 +6772,7 @@ sort: original
 报时	bzekio
 保释	bzekiu
 暴食	bzeko
+包时	bzeku
 不择生冷	bzel
 报审	bzen
 报上	bzep
@@ -9466,6 +9468,7 @@ sort: original
 村落	cwll
 存留	cwlq
 存量	cwlx
+存粮	cwlxv
 错误码	cwm
 村民	cwmb
 村名	cwmg
@@ -15654,6 +15657,7 @@ sort: original
 大乱	dsltv
 第四轮	dslu
 打雷	dslw
+打擂	dslwi
 大类	dslwv
 大量	dslx
 打量	dslxi
@@ -17512,8 +17516,9 @@ sort: original
 倒头	dztdi
 到头	dztdv
 倒坍	dztf
-到庭	dztg
+倒挺	dztg
 到厅	dztgv
+到庭	dztgvo
 倒台	dzth
 低姿态	dzti
 盗图	dztj
@@ -20674,6 +20679,7 @@ sort: original
 十次	ekck
 誓词	ekcki
 诗词	ekcko
+实词	ekckoo
 螫刺	ekckv
 失措	ekcl
 试错	ekclo
@@ -24344,6 +24350,7 @@ sort: original
 说瞎话	exho
 瘦西湖	exhov
 双行	exhp
+爽滑	exhq
 双环	exht
 生小孩	exhu
 双簧	exhx
@@ -26921,13 +26928,14 @@ sort: original
 摘菜	fhch
 复合材料	fhcl
 寨村	fhcw
-止滑垫	fhd
+服化道	fhd
 发货单	fhda
 摘掉	fhdc
 中华大地	fhdd
 摘得	fhde
 宅的	fhdeo
 窄带	fhdh
+止滑垫	fhdi
 宅第	fhdk
 宅邸	fhdko
 债多	fhdl
@@ -27668,8 +27676,9 @@ sort: original
 转进如风	fjrfv
 非常热	fjri
 佛家人	fjrio
-妇孺	fjrj
-腐乳	fjrjo
+腐乳	fjrj
+妇孺	fjrja
+副乳	fjrjv
 赴日	fjrk
 浮尘如空	fjrka
 扶弱	fjrl
@@ -29553,6 +29562,7 @@ sort: original
 分到	fndz
 只能说	fne
 分税	fneb
+粪水	fnebo
 分水	fnebu
 分手	fned
 分社	fnee
@@ -33997,7 +34007,8 @@ sort: original
 柜子	gbzk
 刽子	gbzki
 鬼子	gbzku
-贵作	gbzl
+跪坐	gbzl
+贵作	gbzli
 归葬	gbzp
 癸尊	gbzw
 刚愎自用	gbzy
@@ -41250,10 +41261,10 @@ sort: original
 河面	hemm
 火烧眉毛	hemmo
 阖门	hemn
-和马	hems
-河马	hemsa
-荷马	hemsi
-盒马	hemsia
+河马	hems
+盒马	hemsi
+荷马	hemsia
+和马	hemsu
 和美	hemw
 混水摸鱼	hemy
 和您	henb
@@ -47918,6 +47929,7 @@ sort: original
 铰链	jclmi
 脚链	jclmu
 交流	jclq
+脚冷	jclr
 嚼蜡	jcls
 谄词令色	jclso
 搅乱	jclt
@@ -63649,7 +63661,6 @@ sort: original
 力竭	lkjd
 礼节	lkjdo
 历届	lkjdv
-立车	lkje
 离境	lkjg
 离京	lkjgo
 历经	lkjgv
@@ -63856,6 +63867,7 @@ sort: original
 力锤	lkwb
 离愁	lkwd
 立车	lkwe
+礼车	lkweo
 理完	lkwf
 力挽	lkwfa
 荔湾	lkwfi
@@ -73451,6 +73463,7 @@ sort: original
 鸟尽弓藏	njgc
 奴格	njge
 弩弓	njgy
+奴工	njgya
 你就和	njh
 你将会	njh
 那句话	njha
@@ -77082,6 +77095,7 @@ sort: original
 贫困生	pke
 批售	pked
 劈山	pkef
+痞帅	pkeg
 皮数	pkej
 批示	pkek
 屁事	pkeka
@@ -79242,6 +79256,7 @@ sort: original
 乔木	qcmj
 桥面	qcmm
 敲门	qcmn
+撬门	qcmni
 窍门	qcmno
 巧媚	qcmw
 桥南	qcnf
@@ -85972,6 +85987,7 @@ sort: original
 琼州	qyfd
 趋炎附势	qyfe
 牵一发而动全身	qyfev
+注音符号	qyfh
 权宜之计	qyfj
 秦越肥瘠	qyfjv
 琼脂	qyfk
@@ -103750,6 +103766,7 @@ sort: original
 无药可救	wykj
 冲扩	wykl
 冲垮	wykq
+充卡	wyks
 外语课	wyku
 无药可医	wyky
 冲孔	wykyo
@@ -113009,6 +113026,7 @@ sort: original
 熬制	xzfk
 奥旨	xzfku
 爱憎分明	xzfm
+凹分	xzfn
 学杂费	xzfo
 澳方	xzfp
 凹缝	xzfr
@@ -113738,6 +113756,7 @@ sort: original
 引资	ybzkao
 银子	ybzki
 银座	ybzl
+一棒子打死	ybzs
 一辈子	ybzv
 淫贼	ybzw
 一不做，二不休	ybzx
@@ -114375,6 +114394,7 @@ sort: original
 一段日子	ydrzv
 有点涩	yds
 又随	ydsb
+幽邃	ydsbi
 亚的斯亚贝巴	ydsbv
 有色	ydse
 缘定三生	ydsea
@@ -123324,6 +123344,7 @@ sort: original
 在俄	zhxev
 在案	zhxf
 再行	zhxg
+灾星	zhxgo
 在学	zhxh
 在爱	zhxh
 再学	zhxhv
