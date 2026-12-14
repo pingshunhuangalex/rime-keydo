@@ -42,6 +42,7 @@ while [[ $# -gt 0 ]]; do
             # Ensure the next argument exists and isn't another flag
             if [[ -z "${2:-}" || "$2" == -* ]]; then
                 echo "🔴 Value for $1 flag not found." >&2
+                echo "" >&2
                 exit 1
             fi
 
@@ -57,6 +58,7 @@ while [[ $# -gt 0 ]]; do
             ;;
         *)
             echo "🔴 Argument $1 not found." >&2
+            echo "" >&2
             exit 1
             ;;
     esac
@@ -64,17 +66,20 @@ done
 
 if [[ -z "${SOURCE_NAME}" || -z "${SOURCE_REPO}" || ${#COMMITS[@]} -eq 0 || ${#DICT_MAP[@]} -eq 0 ]]; then
     echo "🔴 --name, --source, and at least one --commit and --map are required." >&2
+    echo "" >&2
     exit 1
 fi
 
 if [[ ${PUBLISH} -eq 1 && ( -z "${GH_TOKEN:-}" || -z "${GITHUB_REPOSITORY:-}" ) ]]; then
     echo "🔴 --publish needs GH_TOKEN and GITHUB_REPOSITORY." >&2
+    echo "" >&2
     exit 1
 fi
 
 # Only the sync changes may end up in the commit, so start from a clean slate
 if [[ -n $(git status --porcelain --untracked-files=no) ]]; then
     echo "🔴 The working tree has uncommitted changes." >&2
+    echo "" >&2
     exit 1
 fi
 
@@ -91,6 +96,7 @@ rm -f "${OUTPUT_DIR}/head" "${OUTPUT_DIR}/latest"
 
 echo "🟣 Cloning ${SOURCE_REPO} history..."
 git clone --quiet --filter=blob:none --no-checkout "https://github.com/${SOURCE_REPO}.git" "${SOURCE_DIR}"
+echo ""
 
 # Commit the unstaged changes via the GitHub REST API, so the commit is signed by the bot
 # The index holds the last committed state, so its tree is already on GitHub
@@ -100,21 +106,22 @@ signed_commit() {
     for FILE in $(git diff --name-only); do
         BLOB_SHA=$(openssl base64 -A -in "${FILE}" | jq -Rs '{content: ., encoding: "base64"}' |
             gh api --method POST "repos/${GITHUB_REPOSITORY}/git/blobs" --input - --jq '.sha') ||
-            { echo "🔴 Failed to create a blob for ${FILE}." >&2; exit 1; }
+            { echo "🔴 Failed to create a blob for ${FILE}." >&2; echo "" >&2; exit 1; }
 
         TREE_PAYLOAD=$(jq -c --arg path "${FILE}" --arg sha "${BLOB_SHA}" '. + [{path: $path, mode: "100644", type: "blob", sha: $sha}]' <<< "${TREE_PAYLOAD}")
     done
 
     TREE_SHA=$(jq -n --arg base "$(git write-tree)" --argjson tree "${TREE_PAYLOAD}" '{base_tree: $base, tree: $tree}' |
         gh api --method POST "repos/${GITHUB_REPOSITORY}/git/trees" --input - --jq '.sha') ||
-        { echo "🔴 Failed to create the new tree." >&2; exit 1; }
+        { echo "🔴 Failed to create the new tree." >&2; echo "" >&2; exit 1; }
 
     RESULT=$(jq -n --arg msg "${MESSAGE}" --arg tree "${TREE_SHA}" --arg parent "${PARENT_SHA}" '{message: $msg, tree: $tree, parents: [$parent]}' |
         gh api --method POST "repos/${GITHUB_REPOSITORY}/git/commits" --input - --jq '"\(.sha) \(.verification.verified)"') ||
-        { echo "🔴 Failed to create the new commit." >&2; exit 1; }
+        { echo "🔴 Failed to create the new commit." >&2; echo "" >&2; exit 1; }
 
     if [[ "${RESULT#* }" != "true" ]]; then
         echo "🔴 Commit ${RESULT%% *} was not signed due to unverified bot fingerprints." >&2
+        echo "" >&2
         exit 1
     fi
 
@@ -153,6 +160,7 @@ SHAS=()
 for COMMIT in "${COMMITS[@]}"; do
     if ! SHA=$(git -C "${SOURCE_DIR}" rev-parse --verify --quiet "${COMMIT}^{commit}"); then
         echo "🔴 Commit ${COMMIT} does not exist in ${SOURCE_REPO}." >&2
+        echo "" >&2
         exit 1
     fi
 
@@ -166,6 +174,7 @@ LATEST_SHORT=${LATEST_SHA:0:7}
 # Safety net: the merged diff only makes sense for commits on one line of history, oldest first
 if ! git -C "${SOURCE_DIR}" merge-base --is-ancestor "${FIRST_SHA}" "${LATEST_SHA}"; then
     echo "🔴 Commit ${FIRST_SHA:0:7} is not an ancestor of ${LATEST_SHORT}, so the commits cannot be merged in order." >&2
+    echo "" >&2
     exit 1
 fi
 
@@ -229,6 +238,7 @@ fi
 # Only dictionary changes count, a badge bump alone is not worth a commit
 if git diff --quiet -- "${DICT_TARGETS[@]}"; then
     echo "🟡 ${SOURCE_NAME} dictionary updates found, but already match Keydo!"
+    echo ""
     exit 0
 fi
 
@@ -240,6 +250,7 @@ fi
 if [[ ${PUBLISH} -eq 0 ]]; then
     git add -u
     echo "🟢 ${SOURCE_NAME} dictionary updates are staged for review!"
+    echo ""
     exit 0
 fi
 
@@ -260,3 +271,4 @@ signed_commit "${MESSAGE}"
 echo "${PARENT_SHA}" > "${OUTPUT_DIR}/head"
 echo "${LATEST_SHA}" > "${OUTPUT_DIR}/latest"
 echo "🟢 ${SOURCE_NAME} dictionary updates are ready as signed commit ${PARENT_SHA:0:7}!"
+echo ""

@@ -20,11 +20,13 @@ while [[ $# -gt 0 ]]; do
                 shift 2
             else
                 echo "🔴 Tag name for --tag flag not found." >&2
+                echo "" >&2
                 exit 1
             fi
             ;;
         *)
             echo "🔴 Argument $1 not found." >&2
+            echo "" >&2
             exit 1
             ;;
     esac
@@ -60,6 +62,7 @@ echo "🟣 Cleaning previously built images..."
 BUILD_DIR="build"
 rm -rf "${BUILD_DIR}"
 mkdir -p "${BUILD_DIR}"
+echo ""
 
 build_image() {
     local target_os=$1
@@ -113,6 +116,8 @@ build_image() {
         echo "🟣 Compressing Keydo release image${platform}..."
         (cd "${target_path}" && zip -qr "../${target_image}.zip" *)
     fi
+
+    echo ""
 }
 
 HAS_MAC_IMAGE=0

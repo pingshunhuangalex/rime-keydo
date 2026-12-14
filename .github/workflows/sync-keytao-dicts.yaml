@@ -39,11 +39,13 @@ jobs:
                   echo "🟣 Cloning ${KEYTAO_REPO} history..."
 
                   git clone --quiet --filter=blob:none --no-checkout "https://github.com/${KEYTAO_REPO}.git" "${KEYTAO_DIR}"
+                  echo ""
 
                   # Scan up to the requested commit if manually triggered, otherwise up to the latest KeyTao release
                   if [[ -n "${INPUT_COMMIT}" ]]; then
                     if ! TARGET=$(git -C "${KEYTAO_DIR}" rev-parse --verify --quiet "${INPUT_COMMIT}^{commit}"); then
                       echo "🔴 Commit ${INPUT_COMMIT} does not exist in ${KEYTAO_REPO}."
+                      echo ""
                       exit 1
                     fi
                     TARGET_NAME="${TARGET:0:7}"
@@ -51,6 +53,7 @@ jobs:
                     TARGET_NAME=$(git -C "${KEYTAO_DIR}" tag --list 'v[0-9]*.[0-9]*.[0-9]*' --sort=-v:refname | sed -n 1p) # Skip legacy tags like v90221
                     if [[ -z "${TARGET_NAME}" ]]; then
                       echo "🔴 No releases found in ${KEYTAO_REPO}."
+                      echo ""
                       exit 1
                     fi
                     TARGET=$(git -C "${KEYTAO_DIR}" rev-parse "${TARGET_NAME}^{commit}")
@@ -72,6 +75,7 @@ jobs:
                     CANDIDATES="${TARGET}"
                   else
                     echo "🔴 No synced commit found. Run this workflow manually with a commit to sync first."
+                    echo ""
                     exit 1
                   fi
 
@@ -104,6 +108,8 @@ jobs:
                     echo "commits=${COMMITS# }" >> "$GITHUB_OUTPUT"
                     echo "🟢 New KeyTao dictionary updates detected!"
                   fi
+
+                  echo ""
 
     sync-keytao:
         needs: check-commits
@@ -151,11 +157,12 @@ jobs:
                   BRANCH="sync-keytao-dicts/${DATE}-${LATEST_SHA:0:7}"
 
                   gh api --method POST "repos/${{ github.repository }}/git/refs" -f ref="refs/heads/${BRANCH}" -f sha="${HEAD_SHA}" > /dev/null ||
-                    { echo "🔴 Failed to create the sync branch ${BRANCH}."; exit 1; }
+                    { echo "🔴 Failed to create the sync branch ${BRANCH}."; echo ""; exit 1; }
 
                   echo "branch=${BRANCH}" >> "$GITHUB_OUTPUT"
                   echo "title=Sync dictionaries from KeyTao @${LATEST_SHA:0:7} - ${DATE}" >> "$GITHUB_OUTPUT"
                   echo "🟢 Sync branch ${BRANCH} is ready!"
+                  echo ""
 
             - name: Generate the sync PR description
               env:
@@ -181,6 +188,7 @@ jobs:
                     --body-file "${{ runner.temp }}/SYNC_KEYTAO_DICTS.md")
 
                   echo "🟢 Sync PR is ready for review: ${PR_URL}"
+                  echo ""
 
             - name: Clean up the sync branch
               if: failure() && steps.sync-branch.outputs.branch != ''
@@ -191,6 +199,7 @@ jobs:
                   BRANCH="${{ steps.sync-branch.outputs.branch }}"
 
                   gh api --method DELETE "repos/${{ github.repository }}/git/refs/heads/${BRANCH}" ||
-                    { echo "🔴 Failed to delete the sync branch ${BRANCH}."; exit 1; }
+                    { echo "🔴 Failed to delete the sync branch ${BRANCH}."; echo ""; exit 1; }
 
                   echo "🟡 No sync PR was opened. Deleted the sync branch ${BRANCH}."
+                  echo ""

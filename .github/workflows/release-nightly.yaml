@@ -46,6 +46,8 @@ jobs:
                     echo "🟢 New commits detected since ${LAST_TAG}!"
                   fi
 
+                  echo ""
+
                   DATE=$(date +"%Y.%m.%d")
                   echo "nightly-tag=nightly-${DATE}" >> "$GITHUB_OUTPUT"
 
@@ -112,6 +114,7 @@ jobs:
                   done
 
                   echo "🟢 Legacy tags and releases cleaned up!"
+                  echo ""
 
             - name: Relocate the nightly tag
               env:
@@ -148,6 +151,7 @@ jobs:
                   until git push https://x-token-auth:${{ steps.app-token.outputs.token }}@github.com/${{ github.repository }}.git "${NIGHTLY_TAG}"; do
                     if [ $retry -eq $((max_retries + 1)) ]; then
                       echo "🔴 Relocating the nightly tag failed due to GitHub's internal server issues."
+                      echo ""
                       exit 1
                     fi
 
@@ -160,6 +164,7 @@ jobs:
                   git config --global --unset user.signingkey || true
 
                   echo "🟢 Nightly tag ${NIGHTLY_TAG} is ready!"
+                  echo ""
 
             - name: Generate the nightly release notes
               env:

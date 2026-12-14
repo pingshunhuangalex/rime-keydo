@@ -8,6 +8,7 @@ BUILD_DIR="build"
 
 if [[ ! -d "${BUILD_DIR}" ]]; then
     echo "🔴 Keydo images directory ${REPO_ROOT}/${BUILD_DIR} not found."
+    echo ""
     exit 1
 fi
 
@@ -15,12 +16,14 @@ if [ "${1:-}" == "--install-deps" ]; then
     echo "🟣 Installing dependencies..."
     sudo apt-get update > /dev/null 2>&1
     sudo apt-get install -y librime-bin librime-data > /dev/null 2>&1
+    echo ""
 fi
 
 DEPLOYER=$(command -v rime_deployer || true)
 
 if [ -z "$DEPLOYER" ]; then
     echo "🔴 Dependencies 'rime_deployer' not found." >&2
+    echo "" >&2
     exit 1
 fi
 
@@ -28,6 +31,7 @@ SHARED_DATA_DIR=/usr/share/rime-data
 
 if [ ! -d "$SHARED_DATA_DIR" ]; then
     echo "🔴 Rime shared data directory $SHARED_DATA_DIR not found." >&2
+    echo "" >&2
     exit 1
 fi
 
@@ -81,6 +85,8 @@ echo "Total: $ERROR_COUNT $ERROR_LABEL in $IMAGE_COUNT $IMAGE_LABEL"
 
 if [ $ERROR_COUNT -eq 0 ]; then
     echo "🟢 All Keydo images pass the schema check!"
+    echo ""
 else
+    echo ""
     exit 1
 fi

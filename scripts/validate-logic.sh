@@ -9,12 +9,14 @@ if [ "${1:-}" == "--install-deps" ]; then
     sudo apt-get update > /dev/null 2>&1
     sudo apt-get install -y lua5.3 liblua5.3-dev luarocks build-essential unzip > /dev/null 2>&1
     sudo luarocks install luacheck > /dev/null 2>&1
+    echo ""
 fi
 
 LUAC=$(command -v luac5.3 || command -v luac || true)
 
 if ! command -v luacheck &> /dev/null || [ -z "$LUAC" ]; then
     echo "🔴 Dependencies 'luacheck' or 'luac' not found." >&2
+    echo "" >&2
     exit 1
 fi
 
@@ -23,6 +25,7 @@ luacheck logic/ \
     --exclude-files "logic/**/*.draft.lua" \
     --no-color \
     --only 0
+echo ""
 
 echo "🟣 Running strict Lua compilation check..."
 FILE_COUNT=0
@@ -54,6 +57,8 @@ echo "Total: $ERROR_COUNT $ERROR_LABEL in $FILE_COUNT $FILE_LABEL"
 
 if [ $ERROR_COUNT -eq 0 ]; then
     echo "🟢 All Lua files pass the syntax and linting checks!"
+    echo ""
 else
+    echo ""
     exit 1
 fi
