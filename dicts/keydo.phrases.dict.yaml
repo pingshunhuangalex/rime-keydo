@@ -4066,7 +4066,6 @@ sort: original
 博龙	blly
 伯劳	bllz
 菠萝蜜	blm
-波罗蜜	blma	# DELETED
 贝雷帽	blma
 波罗蜜	blmai
 拨慢	blmf
@@ -9512,7 +9511,6 @@ sort: original
 村俗	cwsj
 此问题	cwt
 村头	cwtd
-寸铁	cwtdv	# DELETED
 寸头	cwtdv
 寸铁	cwtdvi
 寸滩	cwtf
@@ -9688,11 +9686,10 @@ sort: original
 曾用名	cymo
 从没	cymw
 葱茂	cymz
-从哪	cyn	# DUPLICATE
 从南	cynf
 从你	cynk
 从那	cyns
-从哪	cynsi	# DUPLICATE
+从哪	cynsi
 从内	cynw
 蔡元培	cyp
 从盘	cypf
@@ -15853,7 +15850,6 @@ sort: original
 大谈	dstfv
 大厅	dstg
 打听	dstgi
-搭台	dsth	# DELETED
 打胎	dsth
 搭台	dsthi
 大图	dstj
@@ -31209,9 +31205,8 @@ sort: original
 法轮	fslwa
 乏累	fslwu
 发亮	fslx
-发凉	fslxa	# DELETED
+发凉	fslx
 发量	fslxa
-发凉	fslxao
 副司令员	fsly
 法老	fslz
 扎牢	fslzi
@@ -40494,8 +40489,8 @@ sort: original
 回稳	hbwni
 回望	hbwp
 会差	hbws
-会挖	hbwsi
-回查	hbwsiv
+会挖	hbws
+回查	hbwsi
 会穿	hbwt
 回传	hbwti
 会为	hbww
@@ -42832,9 +42827,6 @@ sort: original
 很紧张	hjqu
 很精准	hjquo
 护墙	hjqx
-护照	hjqz
-湖沼	hjqza
-护罩	hjqzi
 好几日	hjr
 忽然	hjrf
 户入	hjrj
@@ -44972,8 +44964,8 @@ sort: original
 哄堂大笑	htdx
 缓动	htdy
 换到	htdz
-环岛	htdzv	# STACKED
-环道	htdzv	# STACKED
+环岛	htdzv
+环道	htdzvo
 火头上	hte
 换水	hteb
 换手	hted
@@ -85447,10 +85439,8 @@ sort: original
 群杀	qwes
 千瓦时	qweu
 悄无声息	qwex
-期望值	qwf
-占位符	qwfi	# DUPLICATE
-占位符	qwfii	# DUPLICATE
-战五渣	qwfiv
+战五渣	qwf
+占位符	qwfi
 前车之鉴	qwfj
 裙装	qwfm
 全屋智能	qwfn
@@ -85458,7 +85448,8 @@ sort: original
 群芳	qwfp
 群峰	qwfr
 群发	qwfs
-七味粉	qwfv
+期望值	qwfv
+七味粉	qwfvo
 群匪	qwfw
 裙装	qwfx
 群众	qwfy
@@ -94091,18 +94082,18 @@ sort: original
 胎窘	thjyu
 太囧	thjyv
 太吵	thjz
-挺好看	thk
+跳火坑	thk
 太亏	thkb
 太抠	thkd
 泰克	thke
 太快	thkg
 太开	thkh
+挺好看	thki
 挺好哭	thki
 太苦	thkj
 太酷	thkjv
 太狂	thkm
 抬裉	thkn
-跳火坑	thko
 泰康	thkp
 太坑	thkr
 太卡	thks
@@ -94602,8 +94593,8 @@ sort: original
 推出去	tjq
 涂着	tjqe
 吐着	tjqeo
-挺紧张	tjqi	# STACKED
-推进器	tjqi	# STACKED
+挺紧张	tjqi
+推进器	tjqiv
 土著	tjqj
 屠猪	tjqja
 突起	tjqk
@@ -99297,9 +99288,8 @@ sort: original
 外貌	whmz
 外贸	whmzu
 我和你	whn
-茶花女	whni	# DELETED
-茶话弄	whni
-茶花女	whnii
+茶花女	whni
+茶话弄	whnio
 崴泥	whnk
 歪扭	whnq
 外内	whnw
@@ -121201,8 +121191,8 @@ sort: original
 拥护	yyhji
 用活	yyhl
 依样画葫芦	yyhli
-音乐会	yyho	# STACKED
-音乐盒	yyho	# STACKED
+音乐会	yyho
+音乐盒	yyhou
 永恒	yyhr
 一氧化碳	yyht
 亚运会	yyhv
