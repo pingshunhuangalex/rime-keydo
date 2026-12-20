@@ -168,10 +168,11 @@ jobs:
               env:
                   SYNC_COMMITS: ${{ needs.sync-keytao.outputs.commits }}
                   SYNC_SUMMARY: ${{ needs.sync-keytao.outputs.summary }}
+                  SYNC_UNMAPPED: ${{ needs.sync-keytao.outputs.unmapped }}
                   SYNC_REPORT: ${{ needs.sync-keytao.outputs.report }}
               run: |
                   # Generate PR description from the dictionary sync template
-                  envsubst '${SYNC_COMMITS} ${SYNC_SUMMARY} ${SYNC_REPORT}' < .github/templates/SYNC_KEYTAO_DICTS_TEMPLATE.md > ${{ runner.temp }}/SYNC_KEYTAO_DICTS.md
+                  envsubst '${SYNC_COMMITS} ${SYNC_SUMMARY} ${SYNC_UNMAPPED} ${SYNC_REPORT}' < .github/templates/SYNC_KEYTAO_DICTS_TEMPLATE.md > ${{ runner.temp }}/SYNC_KEYTAO_DICTS.md
 
             - name: Open the sync PR
               env:

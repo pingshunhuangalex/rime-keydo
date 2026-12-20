@@ -32,6 +32,9 @@ on:
             summary:
                 description: 'A markdown table row of counts (added, skipped, deleted, absent, duplicate, stacked) per Keydo dictionary'
                 value: ${{ jobs.dicts.outputs.summary }}
+            unmapped:
+                description: 'A markdown checklist item per upstream dictionary without a mapping (empty when all are mapped)'
+                value: ${{ jobs.dicts.outputs.unmapped }}
             report:
                 description: 'The sync-dicts skill output for every upstream commit'
                 value: ${{ jobs.dicts.outputs.report }}
@@ -46,6 +49,7 @@ jobs:
             latest: ${{ steps.sync-dicts.outputs.latest }}
             commits: ${{ steps.sync-dicts.outputs.commits }}
             summary: ${{ steps.sync-dicts.outputs.summary }}
+            unmapped: ${{ steps.sync-dicts.outputs.unmapped }}
             report: ${{ steps.sync-dicts.outputs.report }}
         steps:
             - name: Generate bot token
@@ -91,5 +95,6 @@ jobs:
                     echo "latest=$(cat "${OUTPUT_DIR}/latest" 2> /dev/null || true)"
                     echo "commits<<EOF_COMMITS"; cat "${OUTPUT_DIR}/commits.md"; echo "EOF_COMMITS"
                     echo "summary<<EOF_SUMMARY"; cat "${OUTPUT_DIR}/summary.md"; echo "EOF_SUMMARY"
+                    echo "unmapped<<EOF_UNMAPPED"; cat "${OUTPUT_DIR}/unmapped.md"; echo "EOF_UNMAPPED"
                     echo "report<<EOF_REPORT"; cat "${OUTPUT_DIR}/report.txt"; echo "EOF_REPORT"
                   } >> "$GITHUB_OUTPUT"

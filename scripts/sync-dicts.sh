@@ -13,8 +13,9 @@
 # --badge also updates the KeyTao badge in README.md, for syncs from KeyTao.
 #
 # --output collects the results: commits.md (a markdown table row per upstream commit), summary.md (a markdown
-# table row of counts per Keydo dictionary), report.txt (the skill output per Keydo dictionary), and with --publish, head (the signed commit) and latest (the newest
-# upstream commit).
+# table row of counts per Keydo dictionary), unmapped.md (a markdown checklist item per upstream dictionary
+# without a mapping), report.txt (the skill output per Keydo dictionary), and with --publish, head (the signed
+# commit) and latest (the newest upstream commit).
 set -euo pipefail
 
 REPO_ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
@@ -91,6 +92,7 @@ trap 'rm -rf "${WORK_DIR}"' EXIT
 mkdir -p "${OUTPUT_DIR}"
 : > "${OUTPUT_DIR}/commits.md"
 : > "${OUTPUT_DIR}/summary.md"
+: > "${OUTPUT_DIR}/unmapped.md"
 : > "${OUTPUT_DIR}/report.txt"
 rm -f "${OUTPUT_DIR}/head" "${OUTPUT_DIR}/latest"
 
@@ -230,14 +232,32 @@ fi
         echo
     done
 
-    # Upstream dictionaries without a mapping are reported for a manual decision
-    grep '^diff --git' "${DIFF}" | awk '{print substr($4, 3)}' | grep -E '\.dict\.yaml$' |
-        grep -vxF -f <(printf '%s\n' "${DICT_MAP[@]%%:*}") | sed 's/.*/UNMAPPED & (not synced, needs a manual decision)/' || true
+    # Upstream dictionaries without a mapping are listed in one last section for a manual decision
+    UNMAPPED=$(grep '^diff --git' "${DIFF}" | awk '{print substr($4, 3)}' | grep -E '\.dict\.yaml$' |
+        grep -vxF -f <(printf '%s\n' "${DICT_MAP[@]%%:*}") || true)
+
+    if [[ -n "${UNMAPPED}" ]]; then
+        echo "Unmapped (not synced, needs a manual decision)"
+        echo
+        echo "${UNMAPPED}"
+        echo
+
+        # Remind the reviewer of each one in the PR checklist
+        sed 's/.*/- [ ] Decide how to handle the unmapped dictionary `&` before merging (not synced)/' <<< "${UNMAPPED}" > "${OUTPUT_DIR}/unmapped.md"
+    fi
 } | tee "${OUTPUT_DIR}/report.txt"
 
 # Only dictionary changes count, a badge bump alone is not worth a commit
 if git diff --quiet -- "${DICT_TARGETS[@]}"; then
-    echo "🟡 ${SOURCE_NAME} dictionary updates found, but already match Keydo!"
+    UNMAPPED_COUNT=$(grep -c '' "${OUTPUT_DIR}/unmapped.md" || true)
+
+    case "${UNMAPPED_COUNT}" in
+        0) EXCEPTION="" ;;
+        1) EXCEPTION=" except for 1 unmapped file" ;;
+        *) EXCEPTION=" except for ${UNMAPPED_COUNT} unmapped files" ;;
+    esac
+
+    echo "🟡 ${SOURCE_NAME} dictionary updates found, but already match Keydo${EXCEPTION}!"
     echo ""
     exit 0
 fi
