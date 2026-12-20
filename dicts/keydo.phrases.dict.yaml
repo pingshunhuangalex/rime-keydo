@@ -4066,7 +4066,9 @@ sort: original
 博龙	blly
 伯劳	bllz
 菠萝蜜	blm
-波罗蜜	blma
+波罗蜜	blma	# DELETED
+贝雷帽	blma
+波罗蜜	blmai
 拨慢	blmf
 搏命	blmg
 薄命	blmgi
@@ -8605,6 +8607,7 @@ sort: original
 刺目	ckmjv
 次幂	ckmk
 次面	ckmm
+词面	ckmmo
 次码	ckms
 雌马	ckmsi
 词码	ckmso
@@ -9509,7 +9512,9 @@ sort: original
 村俗	cwsj
 此问题	cwt
 村头	cwtd
-寸铁	cwtdv
+寸铁	cwtdv	# DELETED
+寸头	cwtdv
+寸铁	cwtdvi
 寸滩	cwtf
 寸土	cwtj
 村田	cwtm
@@ -9683,10 +9688,11 @@ sort: original
 曾用名	cymo
 从没	cymw
 葱茂	cymz
+从哪	cyn	# DUPLICATE
 从南	cynf
 从你	cynk
 从那	cyns
-从哪	cynsi
+从哪	cynsi	# DUPLICATE
 从内	cynw
 蔡元培	cyp
 从盘	cypf
@@ -15847,7 +15853,9 @@ sort: original
 大谈	dstfv
 大厅	dstg
 打听	dstgi
-搭台	dsth
+搭台	dsth	# DELETED
+打胎	dsth
+搭台	dsthi
 大图	dstj
 答题	dstk
 大体	dstkv
@@ -21208,6 +21216,7 @@ sort: original
 是怕	ekps
 失陪	ekpw
 适配	ekpwu
+失配	ekpwuv
 刷卡器	ekqa
 侍寝	ekqb
 诗琴	ekqbo
@@ -22706,6 +22715,7 @@ sort: original
 上井	epjg
 上京	epjgi
 晌觉	epjh
+售票机	epji
 上除	epjj
 伤处	epjji
 商品经济	epjjo
@@ -24861,6 +24871,7 @@ sort: original
 稍候	ezhdu
 少喝	ezhe
 烧坏	ezhg
+少子化	ezhi
 烧糊	ezhj
 身在何处	ezhju
 烧火	ezhl
@@ -31198,7 +31209,9 @@ sort: original
 法轮	fslwa
 乏累	fslwu
 发亮	fslx
-发凉	fslxa
+发凉	fslxa	# DELETED
+发量	fslxa
+发凉	fslxao
 副司令员	fsly
 法老	fslz
 扎牢	fslzi
@@ -31339,6 +31352,7 @@ sort: original
 发完	fswf
 法外	fswh
 法务	fswj
+发物	fswja
 发痴	fswk
 发我	fswl
 罚我	fswli
@@ -33069,6 +33083,7 @@ sort: original
 中庭	fytgi
 中台	fyth
 中央台	fyti
+卓易通	fytio
 菲亚特	fytiv
 中途	fytj
 中土	fytji
@@ -40279,6 +40294,7 @@ sort: original
 会卡	hbks
 灰卡	hbksv
 汇款	hbkt
+回款	hbkti
 后半块	hbku
 还包括	hbkv
 会困	hbkw
@@ -40479,6 +40495,7 @@ sort: original
 回望	hbwp
 会差	hbws
 会挖	hbwsi
+回查	hbwsiv
 会穿	hbwt
 回传	hbwti
 会为	hbww
@@ -42616,6 +42633,7 @@ sort: original
 湖中	hjfy
 护照	hjfz
 湖沼	hjfza
+护罩	hjfzi
 横加指责	hjfzv
 活见鬼	hjg
 互购	hjgd
@@ -42816,6 +42834,7 @@ sort: original
 护墙	hjqx
 护照	hjqz
 湖沼	hjqza
+护罩	hjqzi
 好几日	hjr
 忽然	hjrf
 户入	hjrj
@@ -44218,6 +44237,7 @@ sort: original
 花束	hqej
 滑鼠	hqejau
 话术	hqejo
+桦树	hqejv
 化石	hqek
 滑石	hqeka
 花市	hqeki
@@ -44952,7 +44972,8 @@ sort: original
 哄堂大笑	htdx
 缓动	htdy
 换到	htdz
-环岛	htdzv
+环岛	htdzv	# STACKED
+环道	htdzv	# STACKED
 火头上	hte
 换水	hteb
 换手	hted
@@ -56136,6 +56157,7 @@ sort: original
 春雷	jwlw
 菌类	jwlwi
 纯亮	jwlx
+纯良	jwlxa
 醇醪	jwlz
 叫外卖	jwm
 军民	jwmb
@@ -63363,6 +63385,7 @@ sort: original
 老处女	ljn
 鲁南	ljnf
 路南	ljnfo
+路怒	ljnj
 鲁尼	ljnk
 鲁能	ljnr
 露娜	ljns
@@ -69844,6 +69867,7 @@ sort: original
 磨合	mlhe
 墨盒	mlhei
 摩诃	mlheo
+靺鞨	mlhev
 墨海	mlhh
 命令行	mlhi
 茉莉花	mlhii
@@ -85424,7 +85448,8 @@ sort: original
 千瓦时	qweu
 悄无声息	qwex
 期望值	qwf
-占位符	qwfi
+占位符	qwfi	# DUPLICATE
+占位符	qwfii	# DUPLICATE
 战五渣	qwfiv
 前车之鉴	qwfj
 裙装	qwfm
@@ -93536,6 +93561,7 @@ sort: original
 躺着也中枪	tfyq
 弹压	tfys
 天方夜谭	tfyt
+探员	tfyti
 太重要	tfyv
 土肥圆	tfyvu
 逃之夭夭	tfyy
@@ -94076,6 +94102,7 @@ sort: original
 太酷	thkjv
 太狂	thkm
 抬裉	thkn
+跳火坑	thko
 泰康	thkp
 太坑	thkr
 太卡	thks
@@ -94575,7 +94602,8 @@ sort: original
 推出去	tjq
 涂着	tjqe
 吐着	tjqeo
-挺紧张	tjqi
+挺紧张	tjqi	# STACKED
+推进器	tjqi	# STACKED
 土著	tjqj
 屠猪	tjqja
 突起	tjqk
@@ -99269,7 +99297,9 @@ sort: original
 外貌	whmz
 外贸	whmzu
 我和你	whn
-茶花女	whni
+茶花女	whni	# DELETED
+茶话弄	whni
+茶花女	whnii
 崴泥	whnk
 歪扭	whnq
 外内	whnw
@@ -111902,6 +111932,7 @@ sort: original
 凶相毕露	xxblu
 血腥暴力	xxbluu
 想变	xxbm
+镶边	xxbmi
 相变	xxbmv
 向本	xxbn
 学习班	xxbo
@@ -115102,6 +115133,7 @@ sort: original
 腋窝	yewl
 叶纹	yewn
 叶问	yewno
+应声虫	yewo
 野望	yewp
 与世无争	yewq
 云山雾罩	yewqv
@@ -116439,6 +116471,7 @@ sort: original
 乐声	yheru
 乐沙	yhes
 印花税	yheu
+樱花树	yhev
 越少	yhez
 与会者	yhf
 一合之敌	yhfd
@@ -117712,6 +117745,7 @@ sort: original
 衣袍	ykpzo
 一口气	ykq
 一擒	ykqb
+义亲	ykqbo
 一桥	ykqc
 译者	ykqe
 一折	ykqev
@@ -121167,7 +121201,8 @@ sort: original
 拥护	yyhji
 用活	yyhl
 依样画葫芦	yyhli
-音乐会	yyho
+音乐会	yyho	# STACKED
+音乐盒	yyho	# STACKED
 永恒	yyhr
 一氧化碳	yyht
 亚运会	yyhv
