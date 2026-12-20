@@ -14,6 +14,7 @@ ${SYNC_COMMITS}
 - [ ] Resolve every row marked `# DUPLICATE` (same word with the same first 3 code letters, keep one)
 - [ ] Resolve every row marked `# STACKED` (different words sharing the same code, decide their order or recode)
 - [ ] Clear all the markers before merging, so Rime can compile the schema properly
+${SYNC_UNMAPPED}
 
 ### Sync Report
 
