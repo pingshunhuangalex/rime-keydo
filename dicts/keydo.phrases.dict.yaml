@@ -1454,8 +1454,8 @@ sort: original
 并存	bgcw
 并从	bgcy
 兵操	bgcz
-不够多	bgd
-不够大	bgd
+不搞定	bgd
+不给点	bgd
 巴格达	bgda
 并对	bgdb
 冰雕	bgdc
@@ -1477,7 +1477,8 @@ sort: original
 不贵的	bgdv
 不敢当	bgdva
 不敢动	bgdva
-不搞定	bgdvi
+不够大	bgdvu
+不够多	bgdvu
 冰盾	bgdw
 冰冻	bgdy
 半个多月	bgdyo
@@ -3571,8 +3572,8 @@ sort: original
 笔力	bklku
 比利	bklkv
 比率	bkll
-碧绿	bkll
-碧落	bkllv
+碧绿	bkllv
+碧落	bkllvi
 碧莲	bklm
 必连	bklmo
 逼脸	bklmv
@@ -113695,6 +113696,7 @@ sort: original
 引线	ybxma
 阴线	ybxmaa
 隐现	ybxmav
+用不下去	ybxq
 压不下去	ybxq
 鹬蚌相争	ybxqa
 饮下	ybxs
@@ -120854,7 +120856,7 @@ sort: original
 有安排	yxp
 印象派	yxpu
 异性朋友	yxpy
-咬下去	yxq
+用下去	yxq
 压下去	yxq
 英雄气短	yxqd
 英雄气概	yxqg
@@ -120862,6 +120864,7 @@ sort: original
 优先权	yxqi
 一笑千金	yxqj
 一泻千里	yxql
+咬下去	yxqo
 用心去	yxqu
 一星期	yxqv
 一学期	yxqv
