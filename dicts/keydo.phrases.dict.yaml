@@ -18228,6 +18228,7 @@ sort: original
 守时	edeko
 熟识	edekoo
 首诗	edekoo
+受事	edeku
 瘦身	eden
 受审	edenu
 实打实	edeo
@@ -20599,6 +20600,7 @@ sort: original
 世界遗产	ejyj
 时间一长	ejyjo
 鼠疫	ejyk
+书亦	ejyka
 手疾眼快	ejyki
 数以	ejyko
 数亿	ejykoi
@@ -24665,6 +24667,7 @@ sort: original
 上页键	eyjiv
 是一件	eyjo
 商业街	eyjoi
+失业金	eyju
 上一课	eyk
 实验课	eyko
 上演了	eyl
@@ -27303,6 +27306,7 @@ sort: original
 附加值	fjfaa
 附加费	fjfaaa
 防尘罩	fjfai
+终产者	fjfao
 附赘	fjfb
 知己知彼	fjfbu
 知己知彼，百战不殆	fjfd
@@ -30937,6 +30941,7 @@ sort: original
 发币	fsbkau
 发变	fsbm
 发榜	fsbp
+炸绷	fsbr
 眨巴	fsbs
 发吧	fsbsa
 闸坝	fsbso
@@ -33808,7 +33813,8 @@ sort: original
 广播剧	gbjo
 归咎	gbjq
 规程	gbjr
-鬼城	gbjru
+鬼城	gbjru	# STACKED
+鬼秤	gbjru	# STACKED
 归家	gbjs
 赶不及	gbjv
 桂军	gbjw
@@ -55394,6 +55400,7 @@ sort: original
 嘉露	jslj
 佳丽	jslk
 加力	jslka
+伽罗	jsll
 价廉	jslm
 甲流	jslq
 加辣	jsls
@@ -75290,6 +75297,7 @@ sort: original
 那些话	nxh
 男性化	nxh
 女性化	nxha
+颞下颌关节	nxhj
 酿祸	nxhl
 闹笑话	nxho
 娘化	nxhq
@@ -77335,6 +77343,7 @@ sort: original
 破布	plbj
 颇不	plbja
 破壁	plbk
+破绷	plbr
 普利策	plc
 叵测	plce
 破残	plcf
@@ -84102,7 +84111,9 @@ sort: original
 球的	qqdev
 球胆	qqdf
 沾亲带故	qqdg
-球袋	qqdh
+球袋	qqdh	# DELETED
+求带	qqdh
+球袋	qqdhv
 浅斟低唱	qqdj
 秋地	qqdk
 求多	qqdl
@@ -87990,6 +88001,7 @@ sort: original
 忍让	rnrp
 任随	rnsb
 人散	rnsf
+如你所见	rnsj
 人死	rnsk
 人所	rnsl
 壬酸	rnst
@@ -122468,6 +122480,7 @@ sort: original
 走道	zddzv
 做的事	zde
 走水	zdeb
+走税	zdebv
 走兽	zded
 邹山	zdef
 做点事	zdei
@@ -122612,6 +122625,7 @@ sort: original
 走啊	zdxsv
 走悬	zdxt
 早点休息	zdxx
+自顶向下	zdxxu
 奏响	zdxxv
 自定义	zdy
 走音	zdyb
