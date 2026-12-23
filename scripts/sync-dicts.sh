@@ -237,9 +237,9 @@ fi
         grep -vxF -f <(printf '%s\n' "${DICT_MAP[@]%%:*}") || true)
 
     if [[ -n "${UNMAPPED}" ]]; then
-        echo "Unmapped (not synced, needs a manual decision)"
+        echo "UNMAPPED"
         echo
-        echo "${UNMAPPED}"
+        sed 's/^/- /' <<< "${UNMAPPED}"
         echo
 
         # Remind the reviewer of each one in the PR checklist
