@@ -182,6 +182,6 @@
 [输入法文档]: https://pingshunhuangalex.gitbook.io/rime-xkjd/
 [下载安装Rime]: https://rime.im/download/
 [输入方案]: https://github.com/pingshunhuangalex/rime-keydo/releases
-[键道官网]: https://keytao.vercel.app/practice
+[键道官网]: https://keytao.rea.ink/practice
 [隐秘设置]: https://github.com/pingshunhuangalex/rime-keydo/blob/main/schema/mac/keydo.custom.yaml
 [词库结构]: https://github.com/pingshunhuangalex/rime-keydo/blob/main/dicts/keydo.dict.yaml
