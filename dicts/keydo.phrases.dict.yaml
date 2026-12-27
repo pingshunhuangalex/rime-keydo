@@ -19216,8 +19216,8 @@ sort: original
 山顶	efdg
 善待	efdh
 煽风点火	efdho
-舒服点	efdi	# STACKED
-省着点	efdi	# STACKED
+省着点	efdi
+舒服点	efdi
 山地	efdk
 闪迪	efdko
 闪躲	efdl
@@ -31319,9 +31319,9 @@ sort: original
 发色	fsse
 发散	fssf
 痄腮	fssh
-发丝	fssk
-炸死	fssko
-诈死	fsskov
+炸死	fssk
+发丝	fsska
+诈死	fssko
 发丧	fssp
 发酸	fsst
 发散思维	fssw
@@ -38746,8 +38746,6 @@ sort: original
 更像是在	gxez
 高血脂	gxf
 高消费	gxf
-光锥	gxfb
-光追	gxfbi
 恭喜发财	gxfc
 广州	gxfd
 光轴	gxfdi
@@ -52889,8 +52887,7 @@ sort: original
 尖刀	jmdzia
 键道	jmdzio
 剪刀	jmdzo
-触摸式	jme
-加盟商	jmea
+加盟商	jme
 减税	jmeb
 溅水	jmeb
 涧水	jmeba
@@ -52939,6 +52936,7 @@ sort: original
 剑圣	jmeri
 奸杀	jmes
 金木水火土	jmet
+触摸式	jmeu
 见谁	jmew
 城门失火，殃及池鱼	jmey
 减少	jmez
@@ -76117,8 +76115,8 @@ sort: original
 攀登者	pdfv
 破大防	pdfvv
 碰到过	pdg
-平底锅	pdgv	# STACKED
-配得感	pdgv	# STACKED
+平底锅	pdgv
+配得感	pdgvu
 彭德怀	pdh
 平等互利	pdhl
 撇号	pdhz
@@ -80824,7 +80822,6 @@ sort: original
 情态	qgtho
 倾吐	qgtj
 清图	qgtja
-请提	qgtk	# DELETED
 青提	qgtk
 请提	qgtko
 请托	qgtl
@@ -92362,8 +92359,8 @@ sort: original
 太刺激	tcj
 跳进	tcjb
 调教	tcjc
+调校	tcjc
 跳脚	tcjco
-调校	tcjcov
 调节	tcjd
 调解	tcjdo
 条街	tcjdu
@@ -109702,7 +109699,6 @@ sort: original
 嫌少	xmez
 心目中	xmf
 消磨着	xmfa
-仙洲	xmfd	# DELETED
 线轴	xmfd
 仙洲	xmfdi
 闲着	xmfe
