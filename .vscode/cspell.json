@@ -1,11 +1,6 @@
 {
-    "dictionaries": ["GitHub", "Keydo", "Rime"],
+    "dictionaries": ["Keydo", "Rime"],
     "dictionaryDefinitions": [
-        {
-            "name": "GitHub",
-            "path": "./cspell/github.txt",
-            "addWords": true
-        },
         {
             "name": "Keydo",
             "path": "./cspell/keydo.txt",
