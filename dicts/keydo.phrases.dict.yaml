@@ -6147,6 +6147,7 @@ sort: original
 不完全统计	bwqjv
 背起	bwqk
 背弃	bwqk
+贝奇	bwqka
 悲戚	bwqki
 备齐	bwqku
 北区	bwql
@@ -10937,6 +10938,7 @@ sort: original
 豆苗	ddmc
 电动马达	ddmd
 兜鍪	ddmdu
+叠满	ddmf
 都买	ddmh
 都卖	ddmh
 都目	ddmj
@@ -11059,6 +11061,7 @@ sort: original
 都吐	ddtju
 都替	ddtk
 逗他	ddts
+大冬天	ddtv
 道德体系	ddtx
 带带我	ddw
 等等我	ddw
@@ -13031,7 +13034,9 @@ sort: original
 杜某	djmd
 都某	djmdu
 赌命	djmg
-读卖	djmh
+读卖	djmh	# DELETED
+督脉	djmh
+读卖	djmho
 独木	djmj
 杜牧	djmjv
 毒米	djmk
@@ -20758,6 +20763,7 @@ sort: original
 食道	ekdzi
 师道	ekdzio
 拾到	ekdziv
+漱口水	ekea
 试水	ekeb
 嗜睡	ekebo
 失水	ekebu
@@ -23003,6 +23009,7 @@ sort: original
 刷掉	eqdc
 耍逗	eqdd
 刷单	eqdf
+省着点	eqdi
 刷地	eqdk
 刷点	eqdm
 士气大振	eqdq
@@ -23630,6 +23637,7 @@ sort: original
 盛赞	erzf
 生在	erzh
 胜在	erzhu
+生崽	erzhui
 食人族	erzi
 声阻	erzj
 绳子	erzk
@@ -24159,6 +24167,7 @@ sort: original
 顺面	ewmm
 谁没	ewmw
 顺美	ewmwu
+顺毛	ewmz
 十五年	ewn
 顺逆	ewnk
 谁能	ewnr
@@ -37174,7 +37183,9 @@ sort: original
 过年过节	gngjv
 根根	gngn
 孤男寡女	gngna
-根冠	gngt
+根冠	gngt	# DELETED
+根管	gngt
+根冠	gngtv
 过年好	gnh
 根河	gnhe
 工农红军	gnhj
@@ -61297,6 +61308,7 @@ sort: original
 鳞爪	lbfz
 聊八卦	lbg
 淋巴管	lbga
+临柜	lbgb
 林哥	lbge
 萝卜岗	lbgi
 邻国	lbgl
@@ -86749,6 +86761,7 @@ sort: original
 热电偶	rdxi
 柔细	rdxk
 肉馅	rdxm
+任督二脉	rdxmi
 肉香	rdxx
 热岛效应	rdxy
 人都有	rdy
@@ -87964,6 +87977,7 @@ sort: original
 认命	rnmgo
 认明	rnmgoo
 人脉	rnmh
+任脉	rnmhi
 任免	rnmm
 让你们	rnmo
 人马	rnms
@@ -91258,6 +91272,7 @@ sort: original
 酸败	stbh
 酸鼻	stbk
 酸菜	stch
+酸醋	stcj
 算错	stcl
 算草	stcz
 司汤达	std
@@ -93620,6 +93635,7 @@ sort: original
 听罢	tgbso
 泰国菜	tgc
 挺惨	tgcf
+天官赐福	tgcfv
 铤刺	tgck
 听错	tgcl
 听从	tgcy
@@ -95046,6 +95062,7 @@ sort: original
 体院	tkyt
 题咏	tkyy
 提要	tkyz
+讨口子	tkz
 替罪	tkzb
 提走	tkzd
 替在	tkzh
@@ -96531,6 +96548,7 @@ sort: original
 天天动听	ttdt
 妥妥的	ttdu
 天塌地陷	ttdx
+滔天大罪	ttdz
 听他说	tte
 听她说	tte
 头头是道	tted
